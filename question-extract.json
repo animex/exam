@@ -1,0 +1,1031 @@
+[
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is the default delimiter for ColdFusion lists?",
+    "options": [
+      "Semicolon",
+      "Pipe",
+      "Comma",
+      "Space"
+    ],
+    "correct": 2,
+    "explanation": "The default list delimiter in ColdFusion is a comma."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you get the number of elements in a list?",
+    "options": [
+      "len(list)",
+      "listLen(list)",
+      "list.length",
+      "listCount(list)"
+    ],
+    "correct": 1,
+    "explanation": "listLen(list, delimiter) returns the number of elements in a list."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you get an element at a specific position in a list?",
+    "options": [
+      "list[position]",
+      "listGetAt(list, position)",
+      "listElement(list, position)",
+      "getAt(list, position)"
+    ],
+    "correct": 1,
+    "explanation": "listGetAt(list, position, delimiter) returns the element at the specified position."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is the starting index for list positions?",
+    "options": [
+      "0",
+      "1",
+      "Configurable",
+      "-1"
+    ],
+    "correct": 1,
+    "explanation": "ColdFusion lists are 1-based - the first element is at position 1."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you append an item to a list?",
+    "options": [
+      "listAdd()",
+      "listAppend()",
+      "listPush()",
+      "list &= item"
+    ],
+    "correct": 1,
+    "explanation": "listAppend(list, value, delimiter) adds an item to the end of a list."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you prepend an item to a list?",
+    "options": [
+      "listPrepend()",
+      "listInsert(list, 1, value)",
+      "listUnshift()",
+      "listFirst()"
+    ],
+    "correct": 0,
+    "explanation": "listPrepend(list, value, delimiter) adds an item to the beginning."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you find the position of an item in a list?",
+    "options": [
+      "listFind()",
+      "listSearch()",
+      "listIndexOf()",
+      "listPosition()"
+    ],
+    "correct": 0,
+    "explanation": "listFind(list, value) returns the position (1-based) or 0 if not found."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is the difference between listFind() and listFindNoCase()?",
+    "options": [
+      "No difference",
+      "listFind is case-sensitive, listFindNoCase is not",
+      "listFindNoCase is faster",
+      "listFindNoCase uses regex"
+    ],
+    "correct": 1,
+    "explanation": "listFind() is case-sensitive; listFindNoCase() ignores case when comparing."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you convert a list to an array?",
+    "options": [
+      "toArray(list)",
+      "listToArray(list)",
+      "arrayFromList(list)",
+      "list.toArray()"
+    ],
+    "correct": 1,
+    "explanation": "listToArray(list, delimiter, includeEmptyFields) converts a list to an array."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you convert an array to a list?",
+    "options": [
+      "toList(array)",
+      "arrayToList(array)",
+      "listFromArray(array)",
+      "array.join()"
+    ],
+    "correct": 1,
+    "explanation": "arrayToList(array, delimiter) converts an array to a delimited list."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What function creates a new structure?",
+    "options": [
+      "createStruct()",
+      "structNew()",
+      "newStruct()",
+      "{}"
+    ],
+    "correct": 1,
+    "explanation": "structNew() creates an empty structure. {} shorthand also works in modern CF."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you create a structure using shorthand syntax?",
+    "options": [
+      "struct(key=value)",
+      "{key: value}",
+      "[key: value]",
+      "(key => value)"
+    ],
+    "correct": 1,
+    "explanation": "Curly braces with key: value pairs create structures: {name: 'John', age: 30}"
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you check if a key exists in a structure?",
+    "options": [
+      "struct.hasKey(key)",
+      "structKeyExists(struct, key)",
+      "keyExists(struct, key)",
+      "struct.contains(key)"
+    ],
+    "correct": 1,
+    "explanation": "structKeyExists(structure, key) returns true if the key exists."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you delete a key from a structure?",
+    "options": [
+      "structRemove(struct, key)",
+      "structDelete(struct, key)",
+      "delete struct.key",
+      "struct.remove(key)"
+    ],
+    "correct": 1,
+    "explanation": "structDelete(structure, key) removes the key-value pair from the structure."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What function returns all keys of a structure as an array?",
+    "options": [
+      "structKeys(struct)",
+      "structKeyArray(struct)",
+      "getKeys(struct)",
+      "struct.keys()"
+    ],
+    "correct": 1,
+    "explanation": "structKeyArray(structure) returns an array of all keys in the structure."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What function returns structure keys as a list?",
+    "options": [
+      "structKeyList(struct)",
+      "structKeys(struct)",
+      "listKeys(struct)",
+      "struct.keyList()"
+    ],
+    "correct": 0,
+    "explanation": "structKeyList(structure, delimiter) returns keys as a delimited list."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is the starting index for ColdFusion arrays?",
+    "options": [
+      "0",
+      "1",
+      "Configurable",
+      "Depends on creation method"
+    ],
+    "correct": 1,
+    "explanation": "ColdFusion arrays are 1-based - the first element is at index 1."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you create an array with shorthand syntax?",
+    "options": [
+      "array(1,2,3)",
+      "[1, 2, 3]",
+      "{1, 2, 3}",
+      "new Array(1,2,3)"
+    ],
+    "correct": 1,
+    "explanation": "Square brackets create arrays: [1, 2, 3] or ['a', 'b', 'c']"
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you add an element to the end of an array?",
+    "options": [
+      "arrayPush(array, value)",
+      "arrayAppend(array, value)",
+      "array.add(value)",
+      "array[] = value"
+    ],
+    "correct": 1,
+    "explanation": "arrayAppend(array, value) adds an element to the end of the array."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you add an element to the beginning of an array?",
+    "options": [
+      "arrayPrepend(array, value)",
+      "arrayUnshift(array, value)",
+      "arrayInsertAt(array, 1, value)",
+      "Both A and C"
+    ],
+    "correct": 3,
+    "explanation": "Both arrayPrepend() and arrayInsertAt(array, 1, value) add to the beginning."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you get the length of an array?",
+    "options": [
+      "len(array)",
+      "arrayLen(array)",
+      "array.length",
+      "array.size()"
+    ],
+    "correct": 1,
+    "explanation": "arrayLen(array) returns the number of elements in the array."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you find an element's position in an array?",
+    "options": [
+      "arrayFind(array, value)",
+      "arraySearch(array, value)",
+      "arrayIndexOf(array, value)",
+      "array.find(value)"
+    ],
+    "correct": 0,
+    "explanation": "arrayFind(array, value) returns the index (1-based) or 0 if not found."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What does arrayFind() return if the element is not found?",
+    "options": [
+      "-1",
+      "0",
+      "null",
+      "false"
+    ],
+    "correct": 1,
+    "explanation": "arrayFind() returns 0 if the element is not found (remember: 1-based indexing)."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you delete an element from an array by index?",
+    "options": [
+      "arrayRemove(array, index)",
+      "arrayDeleteAt(array, index)",
+      "array.splice(index)",
+      "delete array[index]"
+    ],
+    "correct": 1,
+    "explanation": "arrayDeleteAt(array, position) removes the element at the specified index."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you sort an array?",
+    "options": [
+      "sort(array)",
+      "arraySort(array, type, order)",
+      "array.sort()",
+      "sortArray(array)"
+    ],
+    "correct": 1,
+    "explanation": "arraySort(array, sortType, sortOrder) sorts the array in place."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What does structCopy() create?",
+    "options": [
+      "A deep copy",
+      "A shallow copy",
+      "A reference",
+      "A clone with new keys"
+    ],
+    "correct": 1,
+    "explanation": "structCopy() creates a shallow copy - nested structures are still references."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you create a deep copy of a structure?",
+    "options": [
+      "structDeepCopy()",
+      "duplicate(struct)",
+      "clone(struct)",
+      "struct.clone()"
+    ],
+    "correct": 1,
+    "explanation": "duplicate(variable) creates a deep copy of any complex variable."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you merge two structures?",
+    "options": [
+      "structMerge(s1, s2)",
+      "structAppend(s1, s2)",
+      "s1.merge(s2)",
+      "combine(s1, s2)"
+    ],
+    "correct": 1,
+    "explanation": "structAppend(struct1, struct2, overwrite) merges struct2 into struct1."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What does the third parameter of structAppend() control?",
+    "options": [
+      "Deep merge",
+      "Whether to overwrite existing keys",
+      "Return new struct",
+      "Case sensitivity"
+    ],
+    "correct": 1,
+    "explanation": "The overwriteFlag (boolean) determines if existing keys in struct1 are overwritten."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you check if a variable is an array?",
+    "options": [
+      "isType(var, 'array')",
+      "isArray(var)",
+      "typeOf(var) == 'array'",
+      "var.isArray()"
+    ],
+    "correct": 1,
+    "explanation": "isArray(variable) returns true if the variable is an array."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you check if a variable is a structure?",
+    "options": [
+      "isType(var, 'struct')",
+      "isStruct(var)",
+      "typeOf(var) == 'struct'",
+      "var.isStruct()"
+    ],
+    "correct": 1,
+    "explanation": "isStruct(variable) returns true if the variable is a structure."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "How do you check if a variable is a query?",
+    "options": [
+      "isType(var, 'query')",
+      "isQuery(var)",
+      "typeOf(var) == 'query'",
+      "var.isQuery()"
+    ],
+    "correct": 1,
+    "explanation": "isQuery(variable) returns true if the variable is a query object."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What function converts a query column to an array?",
+    "options": [
+      "queryColumnToArray()",
+      "listToArray(valueList())",
+      "Both work",
+      "columnArray()"
+    ],
+    "correct": 2,
+    "explanation": "Both queryColumnData(query, columnName) and listToArray(valueList(query.column)) work."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is an ordered struct and how do you create one?",
+    "options": [
+      "A sorted struct - use structSort()",
+      "Maintains insertion order - use structNew('ordered')",
+      "A linked struct - use linkedStruct()",
+      "Not possible in CF"
+    ],
+    "correct": 1,
+    "explanation": "structNew('ordered') or [:] creates a struct that maintains key insertion order."
+  },
+  {
+    "category": "Queries (High Priority)\n    dataStructures",
+    "question": "What is the shorthand syntax for an ordered struct?",
+    "options": [
+      "{}",
+      "[]",
+      "[:]",
+      "ordered{}"
+    ],
+    "correct": 2,
+    "explanation": "[key: value] or [:] creates an ordered struct that preserves insertion order."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What is the correct syntax for a cfif statement?",
+    "options": [
+      "<cfif test=\\",
+      ">",
+      "<cfif expr=\\",
+      ">",
+      "<cfif condition>",
+      "<cfif cond=\\",
+      ">"
+    ],
+    "correct": 2,
+    "explanation": "<cfif> evaluates the expression directly without an attribute name."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Which tag provides an else-if condition?",
+    "options": [
+      "<cfelse if>",
+      "<cfelseif>",
+      "<cfelsif>",
+      "<cfelif>"
+    ],
+    "correct": 1,
+    "explanation": "<cfelseif> provides additional conditions in an if-else chain."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Which tag provides the default case in a cfif block?",
+    "options": [
+      "<cfdefault>",
+      "<cfotherwise>",
+      "<cfelse>",
+      "<cfalternate>"
+    ],
+    "correct": 2,
+    "explanation": "<cfelse> handles all cases not matched by cfif or cfelseif."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator performs case-insensitive string equality?",
+    "options": [
+      "==",
+      "=",
+      "eq",
+      "equals"
+    ],
+    "correct": 2,
+    "explanation": "The 'eq' operator compares strings case-insensitively."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator performs case-sensitive string equality?",
+    "options": [
+      "===",
+      "==",
+      "is",
+      "Both A and C are wrong - eq is always case-insensitive"
+    ],
+    "correct": 3,
+    "explanation": "ColdFusion's eq is case-insensitive. Use compare() function for case-sensitive comparison."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Which operators check for not-equal?",
+    "options": [
+      "neq",
+      "!=",
+      "<>",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "ColdFusion accepts neq, !=, and <> for not-equal comparisons."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator performs logical AND?",
+    "options": [
+      "and",
+      "&&",
+      "&",
+      "Both A and B"
+    ],
+    "correct": 3,
+    "explanation": "Both 'and' and '&&' perform logical AND in ColdFusion."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator performs logical OR?",
+    "options": [
+      "or",
+      "||",
+      "|",
+      "Both A and B"
+    ],
+    "correct": 3,
+    "explanation": "Both 'or' and '||' perform logical OR in ColdFusion."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "How do you negate a boolean expression?",
+    "options": [
+      "not expression",
+      "!expression",
+      "~expression",
+      "Both A and B"
+    ],
+    "correct": 3,
+    "explanation": "Both 'not' and '!' can negate boolean values in ColdFusion."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator checks if a value is less than or equal?",
+    "options": [
+      "<=",
+      "lte",
+      "le",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "ColdFusion accepts <=, lte, and le for less-than-or-equal comparisons."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What operator checks if a value is greater than?",
+    "options": [
+      ">",
+      "gt",
+      "greater",
+      "Both A and B"
+    ],
+    "correct": 3,
+    "explanation": "Both '>' and 'gt' check if the left value is greater than the right."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What does the CONTAINS operator do?",
+    "options": [
+      "Checks array membership",
+      "Checks if string contains substring",
+      "Checks struct key",
+      "Checks list membership"
+    ],
+    "correct": 1,
+    "explanation": "CONTAINS checks if the left string contains the right string as a substring."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What does the DOES NOT CONTAIN operator do?",
+    "options": [
+      "Opposite of CONTAINS",
+      "Checks NOT NULL",
+      "Checks empty string",
+      "Invalid operator"
+    ],
+    "correct": 0,
+    "explanation": "DOES NOT CONTAIN returns true if the string doesn't contain the substring."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What is the cfswitch tag used for?",
+    "options": [
+      "Toggle variables",
+      "Multiple condition branching on a single expression",
+      "Switch datasources",
+      "Change scopes"
+    ],
+    "correct": 1,
+    "explanation": "cfswitch evaluates an expression and matches against multiple cfcase values."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What tag defines a case in cfswitch?",
+    "options": [
+      "<cfwhen>",
+      "<cfcase>",
+      "<cfmatch>",
+      "<cfoption>"
+    ],
+    "correct": 1,
+    "explanation": "<cfcase> defines a specific value or values to match."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What attribute specifies the cfcase value(s)?",
+    "options": [
+      "match",
+      "value",
+      "test",
+      "equals"
+    ],
+    "correct": 1,
+    "explanation": "The value attribute specifies what to match against the switch expression."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Can cfcase match multiple values?",
+    "options": [
+      "No, only one",
+      "Yes, comma-delimited in value attribute",
+      "Yes, using cfcase OR",
+      "Yes, using multiple cfcase tags"
+    ],
+    "correct": 1,
+    "explanation": "cfcase value can contain comma-delimited values: value=\\\"a,b,c\\\""
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What tag handles unmatched cases in cfswitch?",
+    "options": [
+      "<cfelse>",
+      "<cfdefault>",
+      "<cfdefaultcase>",
+      "<cfother>"
+    ],
+    "correct": 2,
+    "explanation": "<cfdefaultcase> executes when no cfcase matches the expression."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What is the CFScript syntax for switch statement?",
+    "options": [
+      "switch expression { }",
+      "switch (expression) { }",
+      "select (expression) { }",
+      "match (expression) { }"
+    ],
+    "correct": 1,
+    "explanation": "CFScript uses: switch (expression) { case value: ... break; default: ... }"
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Do CFScript case statements fall through like Java/C?",
+    "options": [
+      "Yes, always",
+      "No, never",
+      "Yes, unless you use break",
+      "Depends on settings"
+    ],
+    "correct": 2,
+    "explanation": "Like Java, CFScript cases fall through unless you include break statements."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What is the ternary operator syntax in CFScript?",
+    "options": [
+      "if condition then value1 else value2",
+      "condition ? value1 : value2",
+      "condition | value1 | value2",
+      "select(condition, value1, value2)"
+    ],
+    "correct": 1,
+    "explanation": "CFScript supports standard ternary: condition ? trueValue : falseValue"
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What function provides conditional logic similar to ternary?",
+    "options": [
+      "choose()",
+      "iif()",
+      "decode()",
+      "nvl()"
+    ],
+    "correct": 1,
+    "explanation": "iif(condition, trueExpr, falseExpr) - but uses string expressions, so it's deprecated. Use ternary."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "Why is iif() considered problematic?",
+    "options": [
+      "Performance",
+      "It evaluates both branches as strings",
+      "Deprecated in 2023",
+      "Security issues"
+    ],
+    "correct": 1,
+    "explanation": "iif() evaluates both branches and they must be quoted expressions. Use ternary operator instead."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What does the XOR operator do?",
+    "options": [
+      "Exclusive OR - true if exactly one operand is true",
+      "Extended OR",
+      "XML OR",
+      "Invalid operator"
+    ],
+    "correct": 0,
+    "explanation": "XOR returns true if exactly one of the operands is true, not both."
+  },
+  {
+    "category": "cfswitch (Medium-High Priority)\n    branching",
+    "question": "What does the EQV operator do?",
+    "options": [
+      "Checks equivalence",
+      "Logical equivalence - true if both are same",
+      "Equivalent type check",
+      "Invalid operator"
+    ],
+    "correct": 1,
+    "explanation": "EQV returns true if both operands have the same boolean value."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Which tag includes another CFML file at runtime?",
+    "options": [
+      "<cfimport>",
+      "<cfinclude>",
+      "<cfrequire>",
+      "<cfinsert>"
+    ],
+    "correct": 1,
+    "explanation": "<cfinclude> inserts the contents of another CFML file into the current page."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What attribute specifies the file to include?",
+    "options": [
+      "file",
+      "template",
+      "src",
+      "path"
+    ],
+    "correct": 1,
+    "explanation": "The template attribute specifies the path to the file to include."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Can cfinclude use relative paths?",
+    "options": [
+      "No, absolute only",
+      "Yes, relative to current template",
+      "Yes, relative to web root only",
+      "Depends on settings"
+    ],
+    "correct": 1,
+    "explanation": "cfinclude can use paths relative to the current template's location."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What happens to variables in an included file?",
+    "options": [
+      "They're isolated",
+      "They share the calling page's variables scope",
+      "They go to request scope",
+      "They're session-scoped"
+    ],
+    "correct": 1,
+    "explanation": "Included files share the variables scope with the calling page."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Where can custom tags be stored?",
+    "options": [
+      "Same directory as calling page",
+      "CustomTags folder configured in admin",
+      "Both A and B",
+      "Only in CFIDE"
+    ],
+    "correct": 2,
+    "explanation": "Custom tags can be in the calling page's directory or registered CustomTags folders."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "How do you call a custom tag named mytag.cfm?",
+    "options": [
+      "<mytag>",
+      "<cf_mytag>",
+      "<cfcustom name=\\",
+      ">",
+      "<cfcall mytag>"
+    ],
+    "correct": 1,
+    "explanation": "Custom tags use cf_ prefix: <cf_tagname> for tagname.cfm"
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What tag provides more control over custom tag invocation?",
+    "options": [
+      "<cfcall>",
+      "<cfmodule>",
+      "<cfinvoke>",
+      "<cfexecute>"
+    ],
+    "correct": 1,
+    "explanation": "<cfmodule> allows specifying exact path or registered name for custom tags."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Which cfmodule attribute specifies the tag by file path?",
+    "options": [
+      "name",
+      "template",
+      "path",
+      "file"
+    ],
+    "correct": 1,
+    "explanation": "The template attribute specifies the full path to the custom tag file."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Which cfmodule attribute specifies the tag by registered name?",
+    "options": [
+      "tag",
+      "template",
+      "name",
+      "registered"
+    ],
+    "correct": 2,
+    "explanation": "The name attribute references a registered custom tag name."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What scope contains attributes passed to a custom tag?",
+    "options": [
+      "arguments",
+      "this",
+      "attributes",
+      "params"
+    ],
+    "correct": 2,
+    "explanation": "The attributes scope holds all attributes passed to the custom tag."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What scope lets a custom tag access the calling page's variables?",
+    "options": [
+      "parent",
+      "caller",
+      "invoker",
+      "page"
+    ],
+    "correct": 1,
+    "explanation": "The caller scope provides access to the calling template's variables scope."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "How does a custom tag return data to the calling page?",
+    "options": [
+      "return statement",
+      "Set caller scope variables",
+      "output attribute",
+      "result struct"
+    ],
+    "correct": 1,
+    "explanation": "Custom tags write to caller.variableName to return data to the calling page."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What indicates if a custom tag has a closing tag?",
+    "options": [
+      "attributes.hasBody",
+      "thisTag.hasEndTag",
+      "thistag.hasBody",
+      "caller.hasEndTag"
+    ],
+    "correct": 1,
+    "explanation": "thisTag.hasEndTag is true if the tag was called with a closing tag."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What is thisTag.executionMode?",
+    "options": [
+      "Debug vs release mode",
+      "'start' or 'end' indicating tag phase",
+      "Performance mode",
+      "Strict mode flag"
+    ],
+    "correct": 1,
+    "explanation": "executionMode is 'start' during opening tag processing, 'end' during closing tag."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "How do you access content between custom tag's start and end tags?",
+    "options": [
+      "thisTag.body",
+      "thisTag.generatedContent",
+      "attributes.content",
+      "caller.content"
+    ],
+    "correct": 1,
+    "explanation": "thisTag.generatedContent contains output generated between the start and end tags."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What tag imports a custom tag library with a prefix?",
+    "options": [
+      "<cflibrary>",
+      "<cfimport>",
+      "<cftaglib>",
+      "<cfuse>"
+    ],
+    "correct": 1,
+    "explanation": "<cfimport> imports custom tags with a specified prefix for namespacing."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What attribute specifies the prefix for imported tags?",
+    "options": [
+      "name",
+      "prefix",
+      "alias",
+      "namespace"
+    ],
+    "correct": 1,
+    "explanation": "The prefix attribute defines the namespace for imported tags."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What does the taglib attribute in cfimport specify?",
+    "options": [
+      "Tag library name",
+      "Directory containing custom tags",
+      "JAR file",
+      "XML configuration"
+    ],
+    "correct": 1,
+    "explanation": "taglib specifies the directory path where the custom tag files are located."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "After <cfimport prefix=\\\"ui\\\" taglib=\\\"/tags/ui\\\">, how do you call button.cfm?",
+    "options": [
+      "<ui:button>",
+      "<cf_ui_button>",
+      "<ui.button>",
+      "<button prefix=\\",
+      ">"
+    ],
+    "correct": 0,
+    "explanation": "Imported tags use prefix:tagname syntax: <ui:button>"
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "How do you pass multiple attributes to cfmodule as a struct?",
+    "options": [
+      "attributes=\\",
+      "",
+      "attributeCollection=\\",
+      "",
+      "params=\\",
+      "",
+      "structAttributes=\\",
+      ""
+    ],
+    "correct": 1,
+    "explanation": "attributeCollection passes a structure's keys as individual attributes."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What does <cfexit> do in a custom tag?",
+    "options": [
+      "Exits the entire request",
+      "Exits the custom tag",
+      "Can do either depending on method attribute",
+      "Throws an error"
+    ],
+    "correct": 2,
+    "explanation": "cfexit with method=\\\"exitTag\\\" exits the tag; method=\\\"exitTemplate\\\" exits the calling page."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What cfexit method exits only the current custom tag?",
+    "options": [
+      "exitTag",
+      "exitTemplate",
+      "tag",
+      "return"
+    ],
+    "correct": 0,
+    "explanation": "method=\\\"exitTag\\\" exits only the custom tag, returning to the calling template."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What cfexit method prevents the end tag from executing?",
+    "options": [
+      "exitTag",
+      "exitTemplate",
+      "loop",
+      "noEnd"
+    ],
+    "correct": 0,
+    "explanation": "method=\\\"exitTag\\\" from the start section skips the end section processing."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "What does method=\\\"loop\\\" do in cfexit?",
+    "options": [
+      "Creates a loop",
+      "Reprocesses the tag body",
+      "Loops back to start",
+      "Invalid method"
+    ],
+    "correct": 1,
+    "explanation": "method=\\\"loop\\\" re-executes the tag body (for tags that process body content multiple times)."
+  },
+  {
+    "category": "custom tags (Medium-High Priority)\n    codeReuse",
+    "question": "Can cfinclude include files from parent directories?",
+    "options": [
+      "No, security prevents it",
+      "Yes, using ../",
+      "Only with admin permission",
+      "Depends on sandbox settings"
+    ],
+    "correct": 1,
+    "explanation": "Relative paths with ../ can include files from parent directories."
+  }
+]

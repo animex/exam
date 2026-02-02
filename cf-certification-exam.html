@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe ColdFusion 2023+ Certification Practice Exam</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #0f4c75;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: #00d4ff;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        header p { color: #888; font-size: 1.1em; }
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-card h3 {
+            color: #00d4ff;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .info-card .value { font-size: 1.8em; font-weight: bold; color: #fff; }
+        #timer { color: #ffd700; }
+        #timer.warning { color: #ff6b6b; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .start-screen { text-align: center; padding: 50px 20px; }
+        .start-screen h2 { color: #00d4ff; margin-bottom: 20px; }
+        .topic-weights {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .topic-weights h3 { color: #00d4ff; margin-bottom: 15px; text-align: center; }
+        .topic-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .topic-item:last-child { border-bottom: none; }
+        .weight-bar {
+            width: 100px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .weight-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            border-radius: 4px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3); }
+        .btn:disabled { background: #555; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-secondary { background: transparent; border: 2px solid #00d4ff; color: #00d4ff; }
+        .btn-secondary:hover { background: rgba(0, 212, 255, 0.1); }
+        .question-container { display: none; }
+        .question-container.active { display: block; }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            transition: width 0.3s ease;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .question-number {
+            color: #00d4ff;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .category-tag {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        .question-text {
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+        .question-text code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #00ff88;
+        }
+        .question-text pre {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #00ff88;
+            white-space: pre-wrap;
+        }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .option:hover { border-color: #00d4ff; background: rgba(0, 212, 255, 0.1); }
+        .option.selected { border-color: #00d4ff; background: rgba(0, 212, 255, 0.2); }
+        .option.correct { border-color: #00ff88; background: rgba(0, 255, 136, 0.2); }
+        .option.incorrect { border-color: #ff6b6b; background: rgba(255, 107, 107, 0.2); }
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .option.selected .option-letter { background: #00d4ff; color: #000; }
+        .option.correct .option-letter { background: #00ff88; color: #000; }
+        .option.incorrect .option-letter { background: #ff6b6b; color: #000; }
+        .option-text { flex: 1; }
+        .option-text code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #00ff88;
+        }
+        .navigation { display: flex; justify-content: space-between; margin-top: 30px; gap: 15px; }
+        .nav-btn { padding: 12px 30px; font-size: 1em; }
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .q-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+        }
+        .q-nav-btn:hover { border-color: #00d4ff; }
+        .q-nav-btn.current { border-color: #00d4ff; background: rgba(0, 212, 255, 0.3); }
+        .q-nav-btn.answered { background: rgba(0, 212, 255, 0.2); border-color: #00d4ff; }
+        .q-nav-btn.flagged { border-color: #ffd700; background: rgba(255, 215, 0, 0.2); }
+        .flag-btn {
+            background: transparent;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+        .flag-btn:hover, .flag-btn.flagged { background: rgba(255, 215, 0, 0.2); }
+        .results-screen { display: none; text-align: center; padding: 40px 20px; }
+        .results-screen.active { display: block; }
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#00ff88 var(--score-percent), rgba(255, 255, 255, 0.1) var(--score-percent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            position: relative;
+        }
+        .score-circle::before {
+            content: '';
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #1a1a2e;
+            position: absolute;
+        }
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 3em;
+            font-weight: bold;
+            color: #fff;
+        }
+        .score-label { font-size: 0.3em; color: #888; display: block; margin-top: 5px; }
+        .pass-status {
+            font-size: 1.5em;
+            margin: 20px 0;
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .pass-status.passed { background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 2px solid #00ff88; }
+        .pass-status.failed { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; border: 2px solid #ff6b6b; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-card { background: rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 20px; }
+        .stat-card h4 { color: #888; font-size: 0.85em; text-transform: uppercase; margin-bottom: 10px; }
+        .stat-card .stat-value { font-size: 1.8em; font-weight: bold; color: #00d4ff; }
+        .category-breakdown {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        .category-breakdown h3 { color: #00d4ff; margin-bottom: 20px; text-align: center; }
+        .category-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .category-row:last-child { border-bottom: none; }
+        .category-name { flex: 1; min-width: 150px; }
+        .category-score { width: 60px; text-align: right; font-weight: bold; }
+        .category-bar {
+            width: 120px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .category-bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+        .review-section { margin-top: 40px; text-align: left; }
+        .review-section h3 { color: #00d4ff; margin-bottom: 20px; text-align: center; }
+        .review-question {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .review-question.incorrect { border-left: 4px solid #ff6b6b; }
+        .review-question.correct { border-left: 4px solid #00ff88; }
+        .review-q-header { display: flex; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .review-status { padding: 3px 10px; border-radius: 15px; font-size: 0.85em; }
+        .review-status.correct { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+        .review-status.incorrect { background: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
+        .review-answers { margin-top: 10px; font-size: 0.95em; }
+        .review-answers p { margin: 5px 0; }
+        .your-answer { color: #ff6b6b; }
+        .correct-answer { color: #00ff88; }
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+        .filter-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover, .filter-btn.active { border-color: #00d4ff; background: rgba(0, 212, 255, 0.2); }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6em; }
+            .question-text { font-size: 1em; }
+            .navigation { flex-direction: column; }
+            .nav-btn { width: 100%; }
+            .q-nav-btn { width: 35px; height: 35px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Adobe ColdFusion 2023+</h1>
+            <p>Certification Practice Exam</p>
+        </header>
+        <div id="startScreen" class="start-screen">
+            <h2>Welcome to the Practice Exam</h2>
+            <p>This exam consists of <strong>50 questions</strong> randomly selected from a pool of 200+ questions.</p>
+            <p>Questions are weighted toward the most critical ColdFusion concepts.</p>
+            <div class="topic-weights">
+                <h3>Topic Distribution (Your Priorities)</h3>
+                <div class="topic-item">
+                    <span>Application.cfc Framework & Lifecycle</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Variable Scopes (server, application, session, etc.)</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Database: cfquery, SQL, QoQ, cfqueryparam</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>OOP & Components: CFCs, Objects, Methods</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Data Structures: Lists, Arrays, Structs, Queries</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Looping: cfoutput, cfloop, for, while</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Branching: cfif, cfswitch, cfcase</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 70%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Code Reuse: cfinclude, cfmodule, cf_tags</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 70%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Caching: Query, Template, Object Caching</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 50%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>Data Types & NULL Handling</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 50%"></div></div>
+                </div>
+                <div class="topic-item">
+                    <span>PDF Handling: cfpdf, cfdocument</span>
+                    <div class="weight-bar"><div class="weight-fill" style="width: 35%"></div></div>
+                </div>
+            </div>
+            <div class="exam-info">
+                <div class="info-card">
+                    <h3>Questions</h3>
+                    <div class="value">50</div>
+                </div>
+                <div class="info-card">
+                    <h3>Time Limit</h3>
+                    <div class="value">90 min</div>
+                </div>
+                <div class="info-card">
+                    <h3>Passing Score</h3>
+                    <div class="value">70%</div>
+                </div>
+            </div>
+            <button class="btn" onclick="startExam()">Start Exam</button>
+        </div>
+        <div id="questionScreen" class="question-container">
+            <div class="exam-info">
+                <div class="info-card">
+                    <h3>Question</h3>
+                    <div class="value"><span id="currentQ">1</span>/50</div>
+                </div>
+                <div class="info-card">
+                    <h3>Answered</h3>
+                    <div class="value" id="answeredCount">0</div>
+                </div>
+                <div class="info-card">
+                    <h3>Time Remaining</h3>
+                    <div class="value" id="timer">90:00</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 2%"></div>
+            </div>
+            <div class="question-header">
+                <span class="question-number" id="questionNumber">Question 1 of 50</span>
+                <span class="category-tag" id="categoryTag">Category</span>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">Flag for Review</button>
+            </div>
+            <div class="navigation">
+                <button class="btn btn-secondary nav-btn" id="prevBtn" onclick="prevQuestion()">Previous</button>
+                <button class="btn nav-btn" id="nextBtn" onclick="nextQuestion()">Next</button>
+            </div>
+            <div class="question-nav" id="questionNav"></div>
+        </div>
+        <div id="resultsScreen" class="results-screen">
+            <h2>Exam Complete!</h2>
+            <div class="score-circle" id="scoreCircle" style="--score-percent: 0%">
+                <div class="score-value">
+                    <span id="scorePercent">0</span>%
+                    <span class="score-label">Score</span>
+                </div>
+            </div>
+            <div class="pass-status" id="passStatus">PASSED</div>
+            <div class="stats-grid">
+                <div class="stat-card"><h4>Correct</h4><div class="stat-value" id="correctCount">0</div></div>
+                <div class="stat-card"><h4>Incorrect</h4><div class="stat-value" id="incorrectCount">0</div></div>
+                <div class="stat-card"><h4>Unanswered</h4><div class="stat-value" id="unansweredCount">0</div></div>
+                <div class="stat-card"><h4>Time Used</h4><div class="stat-value" id="timeUsed">0:00</div></div>
+            </div>
+            <div class="category-breakdown" id="categoryBreakdown"><h3>Performance by Category</h3></div>
+            <div class="review-section">
+                <h3>Question Review</h3>
+                <div class="filter-btns">
+                    <button class="filter-btn active" onclick="filterReview('all')">All Questions</button>
+                    <button class="filter-btn" onclick="filterReview('incorrect')">Incorrect Only</button>
+                    <button class="filter-btn" onclick="filterReview('correct')">Correct Only</button>
+                </div>
+                <div id="reviewContainer"></div>
+            </div>
+            <div style="margin-top: 40px;">
+                <button class="btn" onclick="restartExam()">Take New Exam</button>
+            </div>
+        </div>
+    </div>
+<script>
+const questionPool = {
+    // CATEGORY 1: Application.cfc Framework & Lifecycle (High Priority)
+    applicationCfc: [
+        {
+            question: "Which file defines application-level settings and lifecycle methods in modern ColdFusion?",
+            options: ["Application.cfm", "Application.cfc", "config.cfm", "settings.cfc"],
+            correct: 1,
+            explanation: "Application.cfc is the component-based application file that defines settings and lifecycle event handlers."
+        },
+        {
+            question: "What is the purpose of the <code>this.name</code> property in Application.cfc?",
+            options: ["Sets the page title", "Defines a unique application identifier", "Names the datasource", "Sets the session cookie name"],
+            correct: 1,
+            explanation: "this.name uniquely identifies the application. Different names create separate application scopes."
+        },
+        {
+            question: "Which lifecycle method runs once when the application first starts?",
+            options: ["onRequestStart", "onApplicationStart", "onServerStart", "onInit"],
+            correct: 1,
+            explanation: "onApplicationStart() executes once when the first request hits the application after server start or timeout."
+        },
+        {
+            question: "Which method executes at the beginning of every page request?",
+            options: ["onApplicationStart", "onRequestStart", "onRequest", "onPageStart"],
+            correct: 1,
+            explanation: "onRequestStart() runs at the beginning of each request, before the requested template."
+        },
+        {
+            question: "What is the difference between <code>onRequestStart</code> and <code>onRequest</code>?",
+            options: ["No difference", "onRequest replaces default page processing and must include the page manually", "onRequestStart is deprecated", "onRequest runs before onRequestStart"],
+            correct: 1,
+            explanation: "onRequest acts as a wrapper - you must explicitly include the target page. onRequestStart just runs before it."
+        },
+        {
+            question: "Which method handles all uncaught exceptions in the application?",
+            options: ["onException", "onError", "onCatch", "onThrow"],
+            correct: 1,
+            explanation: "onError(exception, eventName) is the global error handler for uncaught exceptions."
+        },
+        {
+            question: "What parameters does the <code>onError</code> method receive?",
+            options: ["(message, type)", "(exception, eventName)", "(error, stack)", "(exception, request)"],
+            correct: 1,
+            explanation: "onError receives the exception struct and the name of the event handler where the error occurred."
+        },
+        {
+            question: "Which method runs when a user's session times out?",
+            options: ["onSessionTimeout", "onSessionEnd", "onSessionExpire", "onSessionDestroy"],
+            correct: 1,
+            explanation: "onSessionEnd(sessionScope, applicationScope) executes when a session times out or is invalidated."
+        },
+        {
+            question: "What parameters does <code>onSessionEnd</code> receive?",
+            options: ["(session)", "(sessionScope, applicationScope)", "(sessionId, timeout)", "(session, request)"],
+            correct: 1,
+            explanation: "onSessionEnd receives copies of the session and application scopes as parameters."
+        },
+        {
+            question: "Which method runs when the application times out or server shuts down?",
+            options: ["onApplicationStop", "onApplicationEnd", "onShutdown", "onTerminate"],
+            correct: 1,
+            explanation: "onApplicationEnd(applicationScope) executes when the application times out."
+        },
+        {
+            question: "What is the purpose of <code>onSessionStart</code>?",
+            options: ["Initialize application variables", "Initialize session variables for new users", "Start the server", "Begin a database transaction"],
+            correct: 1,
+            explanation: "onSessionStart() runs once for each new session, ideal for initializing user-specific data."
+        },
+        {
+            question: "Which method handles requests for non-existent CFM/CFC files?",
+            options: ["onError", "onMissingTemplate", "on404", "onNotFound"],
+            correct: 1,
+            explanation: "onMissingTemplate(targetPage) handles requests for templates that don't exist."
+        },
+        {
+            question: "What should <code>onMissingTemplate</code> return to let ColdFusion handle the 404?",
+            options: ["true", "false", "null", "Nothing"],
+            correct: 1,
+            explanation: "Returning false tells ColdFusion to use its default 404 handling."
+        },
+        {
+            question: "How do you enable session management in Application.cfc?",
+            options: ["this.sessions = true", "this.sessionManagement = true", "this.enableSessions = true", "session.enabled = true"],
+            correct: 1,
+            explanation: "this.sessionManagement = true enables the session scope for the application."
+        },
+        {
+            question: "What property sets the session timeout duration?",
+            options: ["this.sessionExpires", "this.sessionTimeout", "this.sessionDuration", "this.sessionLife"],
+            correct: 1,
+            explanation: "this.sessionTimeout = createTimespan(days,hours,mins,secs) sets session duration."
+        },
+        {
+            question: "How do you set a session timeout of 30 minutes?",
+            options: ["this.sessionTimeout = 30", "this.sessionTimeout = createTimespan(0,0,30,0)", "this.sessionTimeout = '30 minutes'", "this.sessionTimeout = 1800"],
+            correct: 1,
+            explanation: "createTimespan(0,0,30,0) creates a timespan of 0 days, 0 hours, 30 minutes, 0 seconds."
+        },
+        {
+            question: "What property sets the application timeout?",
+            options: ["this.applicationExpires", "this.applicationTimeout", "this.appTimeout", "this.timeout"],
+            correct: 1,
+            explanation: "this.applicationTimeout defines how long the application persists without requests."
+        },
+        {
+            question: "Which property enables the client scope?",
+            options: ["this.clientEnabled = true", "this.clientManagement = true", "this.useClient = true", "this.clientScope = true"],
+            correct: 1,
+            explanation: "this.clientManagement = true enables the client variable scope."
+        },
+        {
+            question: "What property specifies where client variables are stored?",
+            options: ["this.clientLocation", "this.clientStorage", "this.clientStore", "this.clientPath"],
+            correct: 1,
+            explanation: "this.clientStorage specifies storage: 'cookie', 'registry', or a datasource name."
+        },
+        {
+            question: "How do you define application-specific mappings in Application.cfc?",
+            options: ["this.paths = {}", "this.mappings = {}", "this.directories = {}", "this.maps = {}"],
+            correct: 1,
+            explanation: "this.mappings is a struct defining virtual paths to physical directories."
+        },
+        {
+            question: "What is the correct syntax for defining a mapping?",
+            options: ["this.mappings.myLib = 'c:/libs'", "this.mappings['/myLib'] = 'c:/libs'", "this.mappings('/myLib', 'c:/libs')", "addMapping('/myLib', 'c:/libs')"],
+            correct: 1,
+            explanation: "Mappings use the virtual path (with leading slash) as the key: this.mappings['/myLib'] = 'c:/libs'"
+        },
+        {
+            question: "Which property defines application-specific custom tag paths?",
+            options: ["this.customTags", "this.customTagPaths", "this.tagPaths", "this.customTagsPath"],
+            correct: 1,
+            explanation: "this.customTagPaths is an array of paths where custom tags are located."
+        },
+        {
+            question: "How do you disable automatic session cookies?",
+            options: ["this.sessionCookies = false", "this.setClientCookies = false", "this.useCookies = false", "this.cookiesEnabled = false"],
+            correct: 1,
+            explanation: "this.setClientCookies = false prevents CF from automatically setting CFID/CFTOKEN cookies."
+        },
+        {
+            question: "What property controls whether domain cookies are used?",
+            options: ["this.domainCookies", "this.setDomainCookies", "this.useDomainCookies", "this.cookieDomain"],
+            correct: 1,
+            explanation: "this.setDomainCookies = true makes session cookies available across subdomains."
+        },
+        {
+            question: "Which property defines datasources at the application level (CF2016+)?",
+            options: ["this.datasource", "this.datasources", "this.databases", "this.dbConnections"],
+            correct: 1,
+            explanation: "this.datasources is a struct defining datasources specific to the application."
+        },
+        {
+            question: "What does <code>this.datasource</code> (singular) specify?",
+            options: ["A list of datasources", "The default datasource for the application", "The admin datasource", "A datasource definition struct"],
+            correct: 1,
+            explanation: "this.datasource sets the default datasource used when cfquery doesn't specify one."
+        },
+        {
+            question: "In which order do lifecycle methods execute for a new session's first request?",
+            options: ["onRequestStart, onSessionStart, onApplicationStart", "onApplicationStart, onSessionStart, onRequestStart", "onSessionStart, onApplicationStart, onRequestStart", "onRequestStart, onApplicationStart, onSessionStart"],
+            correct: 1,
+            explanation: "Order is: onApplicationStart (if needed), onSessionStart (if new session), then onRequestStart."
+        },
+        {
+            question: "What happens if <code>onRequestStart</code> returns false?",
+            options: ["An error is thrown", "The request continues normally", "The requested page is not processed", "The session ends"],
+            correct: 2,
+            explanation: "Returning false from onRequestStart prevents the requested template from executing."
+        },
+        {
+            question: "Which method runs after the requested page has finished processing?",
+            options: ["onRequestComplete", "onRequestEnd", "afterRequest", "onPageEnd"],
+            correct: 1,
+            explanation: "onRequestEnd() executes after the requested template has completed."
+        },
+        {
+            question: "What is the purpose of <code>onCFCRequest</code>?",
+            options: ["Handle all CFC method calls", "Intercept remote CFC invocations", "Initialize CFCs", "Cache CFC instances"],
+            correct: 1,
+            explanation: "onCFCRequest intercepts remote CFC method calls (via AJAX, web services, etc.)."
+        },
+        {
+            question: "What parameters does <code>onCFCRequest</code> receive?",
+            options: ["(component, method)", "(cfcName, methodName, args)", "(cfc, method, arguments)", "(component, request)"],
+            correct: 1,
+            explanation: "onCFCRequest(cfcName, methodName, args) receives the component path, method name, and arguments."
+        },
+        {
+            question: "How do you invoke the original CFC method from within onCFCRequest?",
+            options: ["invoke()", "call()", "Must manually create and call the CFC", "forward()"],
+            correct: 2,
+            explanation: "You must create the CFC instance and invoke the method manually, returning the result."
+        },
+        {
+            question: "What property controls script protection against cross-site scripting?",
+            options: ["this.xssProtection", "this.scriptProtect", "this.sanitize", "this.htmlEncode"],
+            correct: 1,
+            explanation: "this.scriptProtect can be 'none', 'all', or a list of scopes to protect."
+        },
+        {
+            question: "Which <code>this.scriptProtect</code> value protects form, URL, CGI, and cookie scopes?",
+            options: ["'full'", "'all'", "'complete'", "'enabled'"],
+            correct: 1,
+            explanation: "this.scriptProtect = 'all' enables protection for all input scopes."
+        },
+        {
+            question: "What does <code>this.secureJSON</code> control?",
+            options: ["JSON encryption", "Adds security prefix to JSON responses", "Validates JSON input", "Compresses JSON"],
+            correct: 1,
+            explanation: "this.secureJSON = true prefixes JSON with security string to prevent hijacking."
+        },
+        {
+            question: "Which property defines the JSON security prefix?",
+            options: ["this.jsonPrefix", "this.secureJSONPrefix", "this.jsonSecurityPrefix", "this.jsonProtect"],
+            correct: 1,
+            explanation: "this.secureJSONPrefix defines the string prepended to JSON output for security."
+        },
+        {
+            question: "What is the purpose of <code>this.invokeImplicitAccessor</code>?",
+            options: ["Enable automatic getters/setters for CFC properties", "Allow implicit component creation", "Enable accessor methods", "Auto-invoke init method"],
+            correct: 0,
+            explanation: "this.invokeImplicitAccessor = true enables implicit getter/setter methods for CFC properties."
+        },
+        {
+            question: "How do you enable ORM in Application.cfc?",
+            options: ["this.enableORM = true", "this.orm = true", "this.ormEnabled = true", "this.useORM = true"],
+            correct: 2,
+            explanation: "this.ormEnabled = true enables Hibernate ORM for the application."
+        },
+        {
+            question: "What property specifies ORM settings?",
+            options: ["this.ormConfig", "this.ormSettings", "this.hibernateSettings", "this.ormOptions"],
+            correct: 1,
+            explanation: "this.ormSettings is a struct containing ORM configuration options."
+        }
+    ],
+
+    // CATEGORY 2: Variable Scopes (High Priority)
+    scopes: [
+        {
+            question: "Which scope contains variables available to all users across all sessions?",
+            options: ["session", "application", "server", "request"],
+            correct: 1,
+            explanation: "The application scope is shared among all users of a specific application."
+        },
+        {
+            question: "Which scope persists across all applications on the server?",
+            options: ["application", "server", "global", "shared"],
+            correct: 1,
+            explanation: "The server scope is shared across ALL applications on the ColdFusion server."
+        },
+        {
+            question: "Which scope stores user-specific data across multiple requests?",
+            options: ["request", "session", "client", "user"],
+            correct: 1,
+            explanation: "The session scope maintains data for a specific user across multiple page requests."
+        },
+        {
+            question: "What is the key difference between session and client scopes?",
+            options: ["No difference", "Session is server memory, client can persist beyond server restart", "Client is faster", "Session holds more data"],
+            correct: 1,
+            explanation: "Session is in server memory; client scope can be stored in cookies/database and persists beyond restarts."
+        },
+        {
+            question: "Which scope exists only for the duration of a single HTTP request?",
+            options: ["page", "request", "local", "temporary"],
+            correct: 1,
+            explanation: "The request scope holds data available throughout one HTTP request, including all included files."
+        },
+        {
+            question: "Which scope contains URL query string parameters?",
+            options: ["get", "query", "url", "params"],
+            correct: 2,
+            explanation: "The url scope contains all parameters passed via the URL query string (?param=value)."
+        },
+        {
+            question: "Which scope contains form POST data?",
+            options: ["post", "form", "input", "data"],
+            correct: 1,
+            explanation: "The form scope contains all fields submitted via HTTP POST."
+        },
+        {
+            question: "What scope contains server environment information like HTTP headers?",
+            options: ["server", "environment", "cgi", "http"],
+            correct: 2,
+            explanation: "The CGI scope contains web server environment variables and HTTP headers."
+        },
+        {
+            question: "Which CGI variable contains the user's IP address?",
+            options: ["cgi.ip_address", "cgi.remote_addr", "cgi.user_ip", "cgi.client_ip"],
+            correct: 1,
+            explanation: "cgi.remote_addr contains the IP address of the client making the request."
+        },
+        {
+            question: "Which CGI variable contains the HTTP request method (GET/POST)?",
+            options: ["cgi.method", "cgi.request_method", "cgi.http_method", "cgi.type"],
+            correct: 1,
+            explanation: "cgi.request_method contains the HTTP method used (GET, POST, PUT, DELETE, etc.)."
+        },
+        {
+            question: "What does <code>cgi.path_info</code> contain?",
+            options: ["The server file path", "Extra path information after the script name", "The query string", "The document root"],
+            correct: 1,
+            explanation: "cgi.path_info contains any extra path information after the script name in the URL."
+        },
+        {
+            question: "Which CGI variable contains the browser's user agent string?",
+            options: ["cgi.browser", "cgi.user_agent", "cgi.http_user_agent", "cgi.client_info"],
+            correct: 2,
+            explanation: "cgi.http_user_agent contains the browser identification string."
+        },
+        {
+            question: "What is the default scope for variables declared outside any function?",
+            options: ["local", "variables", "page", "global"],
+            correct: 1,
+            explanation: "Variables without a scope prefix default to the variables (page) scope."
+        },
+        {
+            question: "How do you declare a function-local variable in CFScript?",
+            options: ["local.myVar = value", "var myVar = value", "private myVar = value", "Both A and B"],
+            correct: 3,
+            explanation: "Both 'var' keyword and 'local' scope explicitly declare function-local variables."
+        },
+        {
+            question: "What happens if you use a variable without 'var' inside a function?",
+            options: ["Error is thrown", "It becomes function-local", "It goes to the variables scope (memory leak risk)", "It goes to request scope"],
+            correct: 2,
+            explanation: "Without var/local, variables default to the variables scope, creating potential memory leaks."
+        },
+        {
+            question: "Which scope contains the function's passed arguments?",
+            options: ["params", "args", "arguments", "parameters"],
+            correct: 2,
+            explanation: "The arguments scope contains all parameters passed to the current function."
+        },
+        {
+            question: "How do you access attributes passed to a custom tag?",
+            options: ["arguments.attrName", "attributes.attrName", "this.attrName", "params.attrName"],
+            correct: 1,
+            explanation: "The attributes scope contains all attributes passed to a custom tag."
+        },
+        {
+            question: "Which scope allows a custom tag to access the calling page's variables?",
+            options: ["parent", "caller", "outer", "page"],
+            correct: 1,
+            explanation: "The caller scope provides access to the calling template's variables scope."
+        },
+        {
+            question: "What is the <code>this</code> scope used for in a CFC?",
+            options: ["Private variables", "Public properties of the component instance", "Static variables", "Local variables"],
+            correct: 1,
+            explanation: "The this scope contains public properties accessible from outside the CFC instance."
+        },
+        {
+            question: "What is the difference between <code>this</code> and <code>variables</code> scope in a CFC?",
+            options: ["No difference", "this is public, variables is private", "variables is public, this is private", "this is for methods, variables is for properties"],
+            correct: 1,
+            explanation: "Properties in 'this' are publicly accessible; 'variables' scope is private to the CFC."
+        },
+        {
+            question: "Which scope name can be used to access ColdFusion server services via createObject()?",
+            options: ["cf", "coldfusion", "Both cf and coldfusion", "Neither - no scope needed"],
+            correct: 2,
+            explanation: "Both 'cf' and 'coldfusion' scopes provide access to CF services and functionality."
+        },
+        {
+            question: "How do you read a cookie value?",
+            options: ["cookie.name", "cookies.name", "request.cookies.name", "cgi.cookie.name"],
+            correct: 0,
+            explanation: "The cookie scope contains all cookies sent by the browser."
+        },
+        {
+            question: "How do you set a cookie in ColdFusion?",
+            options: ["cookie.name = value", "<cfcookie name='name' value='value'>", "setCookie(name, value)", "Both A and B work"],
+            correct: 3,
+            explanation: "Both direct assignment (cookie.name = value) and <cfcookie> tag can set cookies."
+        },
+        {
+            question: "Which cfcookie attribute controls when the cookie expires?",
+            options: ["timeout", "expires", "maxAge", "duration"],
+            correct: 1,
+            explanation: "The expires attribute sets cookie expiration (date, number of days, 'never', or 'now')."
+        },
+        {
+            question: "What does <code>cfcookie expires=\"never\"</code> actually do?",
+            options: ["Cookie never expires", "Sets expiration 30 years in future", "Makes it a session cookie", "Throws an error"],
+            correct: 1,
+            explanation: "expires='never' sets the cookie to expire approximately 30 years in the future."
+        },
+        {
+            question: "How do you delete a cookie?",
+            options: ["delete cookie.name", "cookie.name = null", "<cfcookie name='name' expires='now'>", "removeCookie(name)"],
+            correct: 2,
+            explanation: "Setting expires='now' effectively deletes the cookie by expiring it immediately."
+        },
+        {
+            question: "Which scope would you use to share data between two custom tags on the same page?",
+            options: ["session", "request", "application", "shared"],
+            correct: 1,
+            explanation: "The request scope persists throughout the page request, accessible by all included files and tags."
+        },
+        {
+            question: "What is scope priority when variable names conflict (from highest to lowest)?",
+            options: ["local, arguments, variables", "variables, arguments, local", "arguments, local, variables", "local, variables, arguments"],
+            correct: 0,
+            explanation: "ColdFusion checks: local first, then arguments, then variables scope for unscoped variables."
+        },
+        {
+            question: "Why is it best practice to always scope your variables?",
+            options: ["Performance improvement", "Prevents naming conflicts and clarifies intent", "Both A and B", "Required by CF2023"],
+            correct: 2,
+            explanation: "Explicit scoping improves clarity and can avoid scope lookups in tight loops."
+        },
+        {
+            question: "Which scope is NOT available inside a CFC method?",
+            options: ["variables", "this", "caller", "arguments"],
+            correct: 2,
+            explanation: "The caller scope is specific to custom tags; it's not available in CFC methods."
+        },
+        {
+            question: "What is stored in <code>cgi.script_name</code>?",
+            options: ["The JavaScript file", "The current template path from web root", "The server script path", "The query string"],
+            correct: 1,
+            explanation: "cgi.script_name contains the path to the current template from the web root."
+        },
+        {
+            question: "Which CGI variable contains the query string without the leading '?'?",
+            options: ["cgi.query", "cgi.query_string", "cgi.url_query", "cgi.params"],
+            correct: 1,
+            explanation: "cgi.query_string contains the URL parameters without the leading question mark."
+        },
+        {
+            question: "What does <code>cgi.https</code> indicate?",
+            options: ["HTTPS port number", "Whether request is over SSL (on/off)", "SSL certificate info", "HTTPS version"],
+            correct: 1,
+            explanation: "cgi.https is 'on' if the request was made over HTTPS, otherwise 'off' or empty."
+        },
+        {
+            question: "What is the recommended way to check if a session variable exists?",
+            options: ["session.keyExists('varName')", "isDefined('session.varName')", "structKeyExists(session, 'varName')", "session.hasKey('varName')"],
+            correct: 2,
+            explanation: "structKeyExists(session, 'varName') is the recommended check; isDefined() also works but is discouraged."
+        },
+        {
+            question: "Why might you use request scope instead of variables scope?",
+            options: ["Request scope is faster", "Request scope survives across included files", "Variables scope is deprecated", "No difference"],
+            correct: 1,
+            explanation: "Request scope is accessible in all included files/CFCs during the request; variables scope is template-local."
+        }
+    ],
+
+    // CATEGORY 3: Database Operations (High Priority)
+    database: [
+        {
+            question: "Which tag executes SQL queries against a database?",
+            options: ["<cfsql>", "<cfquery>", "<cfdatabase>", "<cfexecute>"],
+            correct: 1,
+            explanation: "<cfquery> is the primary tag for executing SQL statements in ColdFusion."
+        },
+        {
+            question: "What attribute specifies the database connection to use?",
+            options: ["database", "datasource", "dsn", "connection"],
+            correct: 1,
+            explanation: "The datasource attribute specifies the configured datasource name."
+        },
+        {
+            question: "Which tag prevents SQL injection when including user input in queries?",
+            options: ["<cfparam>", "<cfqueryparam>", "<cfsqlparam>", "<cfescape>"],
+            correct: 1,
+            explanation: "<cfqueryparam> sanitizes and parameterizes values, preventing SQL injection."
+        },
+        {
+            question: "What is the correct cfsqltype for a string/varchar value?",
+            options: ["cf_sql_string", "cf_sql_varchar", "cf_sql_text", "cf_sql_char"],
+            correct: 1,
+            explanation: "cf_sql_varchar is used for variable-length character strings."
+        },
+        {
+            question: "What cfsqltype should be used for integer values?",
+            options: ["cf_sql_int", "cf_sql_integer", "cf_sql_number", "cf_sql_numeric"],
+            correct: 1,
+            explanation: "cf_sql_integer is the standard type for integer values."
+        },
+        {
+            question: "Which cfsqltype is used for date values?",
+            options: ["cf_sql_date", "cf_sql_datetime", "cf_sql_timestamp", "All are valid for different date types"],
+            correct: 3,
+            explanation: "Use cf_sql_date for date-only, cf_sql_timestamp for datetime, depending on column type."
+        },
+        {
+            question: "How do you pass a NULL value using cfqueryparam?",
+            options: ["value=\"\"", "value=\"null\"", "null=\"true\"", "isnull=\"yes\""],
+            correct: 2,
+            explanation: "The null=\"true\" attribute specifies that the parameter value should be NULL."
+        },
+        {
+            question: "How do you handle a list of values for an IN clause with cfqueryparam?",
+            options: ["Use multiple cfqueryparam tags", "list=\"yes\"", "separator=\",\"", "array=\"true\""],
+            correct: 1,
+            explanation: "list=\"yes\" tells cfqueryparam to treat the value as a list and create multiple parameters."
+        },
+        {
+            question: "What does the <code>maxrows</code> attribute in cfquery do?",
+            options: ["Sets max database connections", "Limits returned rows", "Sets pagination", "Limits cache size"],
+            correct: 1,
+            explanation: "maxrows limits the number of rows returned by the query."
+        },
+        {
+            question: "What property returns the number of rows in a query result?",
+            options: ["query.rowCount", "query.recordCount", "query.count", "query.length"],
+            correct: 1,
+            explanation: "queryName.recordCount returns the total number of rows in the query result."
+        },
+        {
+            question: "What property returns a list of column names from a query?",
+            options: ["query.columns", "query.columnList", "query.fields", "query.columnNames"],
+            correct: 1,
+            explanation: "queryName.columnList returns a comma-delimited list of column names."
+        },
+        {
+            question: "How do you access the current row number when looping through a query?",
+            options: ["query.rowNum", "query.currentRow", "currentRow", "rowNumber"],
+            correct: 1,
+            explanation: "queryName.currentRow returns the current row number during iteration."
+        },
+        {
+            question: "What function returns all values from a query column as a list?",
+            options: ["columnToList()", "valueList()", "listFromQuery()", "queryColumn()"],
+            correct: 1,
+            explanation: "valueList(query.column) returns all values from a column as a comma-delimited list."
+        },
+        {
+            question: "What attribute caches query results?",
+            options: ["cache=\"true\"", "cachedwithin", "cached=\"yes\"", "cacheTimeout"],
+            correct: 1,
+            explanation: "cachedwithin specifies how long to cache results using createTimespan()."
+        },
+        {
+            question: "What does <code>cachedwithin=\"#createTimespan(0,0,30,0)#\"</code> cache for?",
+            options: ["30 days", "30 hours", "30 minutes", "30 seconds"],
+            correct: 2,
+            explanation: "createTimespan(days,hours,minutes,seconds) - this is 0,0,30,0 = 30 minutes."
+        },
+        {
+            question: "What is the <code>result</code> attribute used for in cfquery?",
+            options: ["Store query results", "Store execution metadata (SQL, time, etc.)", "Store error info", "Define result variable name"],
+            correct: 1,
+            explanation: "The result attribute captures metadata like executionTime, sql, recordCount, etc."
+        },
+        {
+            question: "What does Query of Queries (QoQ) allow you to do?",
+            options: ["Query multiple databases", "Query existing query objects using SQL", "Create query strings", "Query remote servers"],
+            correct: 1,
+            explanation: "QoQ lets you run SQL queries against existing ColdFusion query objects in memory."
+        },
+        {
+            question: "How do you specify a Query of Queries?",
+            options: ["dbtype=\"memory\"", "dbtype=\"query\"", "type=\"qoq\"", "source=\"query\""],
+            correct: 1,
+            explanation: "dbtype=\"query\" indicates the SQL runs against query objects, not a database."
+        },
+        {
+            question: "In a QoQ, what must the FROM clause reference?",
+            options: ["A table name", "An existing query variable name", "A datasource", "A view"],
+            correct: 1,
+            explanation: "In QoQ, the FROM clause uses the name of an existing query variable."
+        },
+        {
+            question: "What is the script-based function for executing queries?",
+            options: ["cfquery()", "runQuery()", "queryExecute()", "executeSQL()"],
+            correct: 2,
+            explanation: "queryExecute(sql, params, options) executes SQL in CFScript."
+        },
+        {
+            question: "What is the second parameter of queryExecute()?",
+            options: ["Options struct", "Parameters (array or struct)", "Datasource name", "Result variable"],
+            correct: 1,
+            explanation: "queryExecute(sql, params, options) - second param is the SQL parameters."
+        },
+        {
+            question: "How do you pass named parameters to queryExecute()?",
+            options: ["As an array", "As a struct with matching keys", "As a list", "Named parameters aren't supported"],
+            correct: 1,
+            explanation: "Pass a struct where keys match the :paramName placeholders in the SQL."
+        },
+        {
+            question: "What function creates a new empty query object?",
+            options: ["createQuery()", "queryNew()", "newQuery()", "makeQuery()"],
+            correct: 1,
+            explanation: "queryNew(columnList, columnTypeList) creates a new query object."
+        },
+        {
+            question: "How do you add a row to a query object?",
+            options: ["query.addRow()", "queryAddRow(query)", "insertRow(query)", "query.insert()"],
+            correct: 1,
+            explanation: "queryAddRow(query, numberOfRows) adds rows to an existing query."
+        },
+        {
+            question: "How do you set a cell value in a query object?",
+            options: ["query[row][col] = value", "querySetCell(query, column, value, row)", "query.setCell()", "setCellValue()"],
+            correct: 1,
+            explanation: "querySetCell(query, column, value, row) sets a specific cell value."
+        },
+        {
+            question: "Where are datasources typically configured?",
+            options: ["Application.cfc only", "ColdFusion Administrator", "Web.xml", "datasources.cfm"],
+            correct: 1,
+            explanation: "Datasources are primarily configured in ColdFusion Administrator under Data & Services."
+        },
+        {
+            question: "Can you define datasources in Application.cfc?",
+            options: ["No", "Yes, using this.datasources", "Only in Enterprise edition", "Yes, but only for ORM"],
+            correct: 1,
+            explanation: "CF2016+ allows this.datasources struct to define application-specific datasources."
+        },
+        {
+            question: "Which is a common performance benefit of using cfqueryparam (besides security)?",
+            options: ["Database query plan caching", "Faster parsing", "Smaller packet size", "None of the above"],
+            correct: 0,
+            explanation: "Parameterized queries can improve performance through database query plan reuse."
+        },
+        {
+            question: "How do you access a column value in a query row?",
+            options: ["query.column[row]", "query[column][row]", "query.column", "All can work depending on context"],
+            correct: 3,
+            explanation: "Various syntaxes work: query.column[row], query['column'][row], or query.column in a loop."
+        },
+        {
+            question: "What happens if you use cfqueryparam with list=\"yes\" on an empty list?",
+            options: ["Error is thrown", "NULL is used", "Empty string is used", "Query returns no rows"],
+            correct: 0,
+            explanation: "An empty list with cfqueryparam list=\"yes\" throws an error - you must check first."
+        },
+        {
+            question: "Which attribute prevents query from modifying data (SELECT only)?",
+            options: ["readonly=\"true\"", "There is no such attribute", "action=\"select\"", "mode=\"read\""],
+            correct: 1,
+            explanation: "ColdFusion doesn't have a built-in attribute to enforce read-only queries."
+        },
+        {
+            question: "What does the <code>timeout</code> attribute in cfquery specify?",
+            options: ["Cache timeout", "Connection timeout", "Query execution timeout in seconds", "Session timeout"],
+            correct: 2,
+            explanation: "timeout specifies maximum seconds the query can run before timing out."
+        },
+        {
+            question: "How do you handle dynamic table or column names safely?",
+            options: ["Use cfqueryparam", "cfqueryparam doesn't work - validate against whitelist", "Use preserveSingleQuotes()", "Use quotedValueList()"],
+            correct: 1,
+            explanation: "cfqueryparam only works for values, not identifiers. Validate table/column names against a whitelist."
+        },
+        {
+            question: "What function can help prevent SQL injection for dynamic SQL?",
+            options: ["sanitizeSQL()", "preserveSingleQuotes()", "Neither prevents injection", "escapeSQL()"],
+            correct: 2,
+            explanation: "preserveSingleQuotes() doesn't prevent injection - always validate input or use cfqueryparam for values."
+        },
+        {
+            question: "What tag is used for database transactions?",
+            options: ["<cftransaction>", "<cfdbTransaction>", "<cfsqltransaction>", "<cfbegin>"],
+            correct: 0,
+            explanation: "<cftransaction> wraps queries that should be committed or rolled back together."
+        },
+        {
+            question: "What attribute commits or rolls back a transaction?",
+            options: ["commit/rollback", "action (commit/rollback)", "type", "mode"],
+            correct: 1,
+            explanation: "Use action=\"commit\" or action=\"rollback\" to control the transaction."
+        }
+    ],
+
+    // CATEGORY 4: Data Structures - Lists, Arrays, Structs, Queries (High Priority)
+    dataStructures: [
+        {
+            question: "What is the default delimiter for ColdFusion lists?",
+            options: ["Semicolon", "Pipe", "Comma", "Space"],
+            correct: 2,
+            explanation: "The default list delimiter in ColdFusion is a comma."
+        },
+        {
+            question: "How do you get the number of elements in a list?",
+            options: ["len(list)", "listLen(list)", "list.length", "listCount(list)"],
+            correct: 1,
+            explanation: "listLen(list, delimiter) returns the number of elements in a list."
+        },
+        {
+            question: "How do you get an element at a specific position in a list?",
+            options: ["list[position]", "listGetAt(list, position)", "listElement(list, position)", "getAt(list, position)"],
+            correct: 1,
+            explanation: "listGetAt(list, position, delimiter) returns the element at the specified position."
+        },
+        {
+            question: "What is the starting index for list positions?",
+            options: ["0", "1", "Configurable", "-1"],
+            correct: 1,
+            explanation: "ColdFusion lists are 1-based - the first element is at position 1."
+        },
+        {
+            question: "How do you append an item to a list?",
+            options: ["listAdd()", "listAppend()", "listPush()", "list &= item"],
+            correct: 1,
+            explanation: "listAppend(list, value, delimiter) adds an item to the end of a list."
+        },
+        {
+            question: "How do you prepend an item to a list?",
+            options: ["listPrepend()", "listInsert(list, 1, value)", "listUnshift()", "listFirst()"],
+            correct: 0,
+            explanation: "listPrepend(list, value, delimiter) adds an item to the beginning."
+        },
+        {
+            question: "How do you find the position of an item in a list?",
+            options: ["listFind()", "listSearch()", "listIndexOf()", "listPosition()"],
+            correct: 0,
+            explanation: "listFind(list, value) returns the position (1-based) or 0 if not found."
+        },
+        {
+            question: "What is the difference between listFind() and listFindNoCase()?",
+            options: ["No difference", "listFind is case-sensitive, listFindNoCase is not", "listFindNoCase is faster", "listFindNoCase uses regex"],
+            correct: 1,
+            explanation: "listFind() is case-sensitive; listFindNoCase() ignores case when comparing."
+        },
+        {
+            question: "How do you convert a list to an array?",
+            options: ["toArray(list)", "listToArray(list)", "arrayFromList(list)", "list.toArray()"],
+            correct: 1,
+            explanation: "listToArray(list, delimiter, includeEmptyFields) converts a list to an array."
+        },
+        {
+            question: "How do you convert an array to a list?",
+            options: ["toList(array)", "arrayToList(array)", "listFromArray(array)", "array.join()"],
+            correct: 1,
+            explanation: "arrayToList(array, delimiter) converts an array to a delimited list."
+        },
+        {
+            question: "What function creates a new structure?",
+            options: ["createStruct()", "structNew()", "newStruct()", "{}"],
+            correct: 1,
+            explanation: "structNew() creates an empty structure. {} shorthand also works in modern CF."
+        },
+        {
+            question: "How do you create a structure using shorthand syntax?",
+            options: ["struct(key=value)", "{key: value}", "[key: value]", "(key => value)"],
+            correct: 1,
+            explanation: "Curly braces with key: value pairs create structures: {name: 'John', age: 30}"
+        },
+        {
+            question: "How do you check if a key exists in a structure?",
+            options: ["struct.hasKey(key)", "structKeyExists(struct, key)", "keyExists(struct, key)", "struct.contains(key)"],
+            correct: 1,
+            explanation: "structKeyExists(structure, key) returns true if the key exists."
+        },
+        {
+            question: "How do you delete a key from a structure?",
+            options: ["structRemove(struct, key)", "structDelete(struct, key)", "delete struct.key", "struct.remove(key)"],
+            correct: 1,
+            explanation: "structDelete(structure, key) removes the key-value pair from the structure."
+        },
+        {
+            question: "What function returns all keys of a structure as an array?",
+            options: ["structKeys(struct)", "structKeyArray(struct)", "getKeys(struct)", "struct.keys()"],
+            correct: 1,
+            explanation: "structKeyArray(structure) returns an array of all keys in the structure."
+        },
+        {
+            question: "What function returns structure keys as a list?",
+            options: ["structKeyList(struct)", "structKeys(struct)", "listKeys(struct)", "struct.keyList()"],
+            correct: 0,
+            explanation: "structKeyList(structure, delimiter) returns keys as a delimited list."
+        },
+        {
+            question: "What is the starting index for ColdFusion arrays?",
+            options: ["0", "1", "Configurable", "Depends on creation method"],
+            correct: 1,
+            explanation: "ColdFusion arrays are 1-based - the first element is at index 1."
+        },
+        {
+            question: "How do you create an array with shorthand syntax?",
+            options: ["array(1,2,3)", "[1, 2, 3]", "{1, 2, 3}", "new Array(1,2,3)"],
+            correct: 1,
+            explanation: "Square brackets create arrays: [1, 2, 3] or ['a', 'b', 'c']"
+        },
+        {
+            question: "How do you add an element to the end of an array?",
+            options: ["arrayPush(array, value)", "arrayAppend(array, value)", "array.add(value)", "array[] = value"],
+            correct: 1,
+            explanation: "arrayAppend(array, value) adds an element to the end of the array."
+        },
+        {
+            question: "How do you add an element to the beginning of an array?",
+            options: ["arrayPrepend(array, value)", "arrayUnshift(array, value)", "arrayInsertAt(array, 1, value)", "Both A and C"],
+            correct: 3,
+            explanation: "Both arrayPrepend() and arrayInsertAt(array, 1, value) add to the beginning."
+        },
+        {
+            question: "How do you get the length of an array?",
+            options: ["len(array)", "arrayLen(array)", "array.length", "array.size()"],
+            correct: 1,
+            explanation: "arrayLen(array) returns the number of elements in the array."
+        },
+        {
+            question: "How do you find an element's position in an array?",
+            options: ["arrayFind(array, value)", "arraySearch(array, value)", "arrayIndexOf(array, value)", "array.find(value)"],
+            correct: 0,
+            explanation: "arrayFind(array, value) returns the index (1-based) or 0 if not found."
+        },
+        {
+            question: "What does arrayFind() return if the element is not found?",
+            options: ["-1", "0", "null", "false"],
+            correct: 1,
+            explanation: "arrayFind() returns 0 if the element is not found (remember: 1-based indexing)."
+        },
+        {
+            question: "How do you delete an element from an array by index?",
+            options: ["arrayRemove(array, index)", "arrayDeleteAt(array, index)", "array.splice(index)", "delete array[index]"],
+            correct: 1,
+            explanation: "arrayDeleteAt(array, position) removes the element at the specified index."
+        },
+        {
+            question: "How do you sort an array?",
+            options: ["sort(array)", "arraySort(array, type, order)", "array.sort()", "sortArray(array)"],
+            correct: 1,
+            explanation: "arraySort(array, sortType, sortOrder) sorts the array in place."
+        },
+        {
+            question: "What does structCopy() create?",
+            options: ["A deep copy", "A shallow copy", "A reference", "A clone with new keys"],
+            correct: 1,
+            explanation: "structCopy() creates a shallow copy - nested structures are still references."
+        },
+        {
+            question: "How do you create a deep copy of a structure?",
+            options: ["structDeepCopy()", "duplicate(struct)", "clone(struct)", "struct.clone()"],
+            correct: 1,
+            explanation: "duplicate(variable) creates a deep copy of any complex variable."
+        },
+        {
+            question: "How do you merge two structures?",
+            options: ["structMerge(s1, s2)", "structAppend(s1, s2)", "s1.merge(s2)", "combine(s1, s2)"],
+            correct: 1,
+            explanation: "structAppend(struct1, struct2, overwrite) merges struct2 into struct1."
+        },
+        {
+            question: "What does the third parameter of structAppend() control?",
+            options: ["Deep merge", "Whether to overwrite existing keys", "Return new struct", "Case sensitivity"],
+            correct: 1,
+            explanation: "The overwriteFlag (boolean) determines if existing keys in struct1 are overwritten."
+        },
+        {
+            question: "How do you check if a variable is an array?",
+            options: ["isType(var, 'array')", "isArray(var)", "typeOf(var) == 'array'", "var.isArray()"],
+            correct: 1,
+            explanation: "isArray(variable) returns true if the variable is an array."
+        },
+        {
+            question: "How do you check if a variable is a structure?",
+            options: ["isType(var, 'struct')", "isStruct(var)", "typeOf(var) == 'struct'", "var.isStruct()"],
+            correct: 1,
+            explanation: "isStruct(variable) returns true if the variable is a structure."
+        },
+        {
+            question: "How do you check if a variable is a query?",
+            options: ["isType(var, 'query')", "isQuery(var)", "typeOf(var) == 'query'", "var.isQuery()"],
+            correct: 1,
+            explanation: "isQuery(variable) returns true if the variable is a query object."
+        },
+        {
+            question: "What function converts a query column to an array?",
+            options: ["valueArray(myQuery, 'columnName')", "queryColumnData(myQuery, 'columnName')", "listToArray(valueList())", "columnArray()"],
+            correct: 0,
+            explanation: "valueArray(query, columnName) returns a native array of the column values."
+        },
+        {
+            question: "What is an ordered struct and how do you create one?",
+            options: ["A sorted struct - use structSort()", "Maintains insertion order - use structNew('ordered')", "A linked struct - use linkedStruct()", "Not possible in CF"],
+            correct: 1,
+            explanation: "structNew('ordered') or [:] creates a struct that maintains key insertion order."
+        },
+        {
+            question: "What is the shorthand syntax for an ordered struct?",
+            options: ["{}", "[]", "[:]", "ordered{}"],
+            correct: 2,
+            explanation: "[key: value] or [:] creates an ordered struct that preserves insertion order."
+        }
+    ],
+
+    // CATEGORY 5: Looping Constructs (High Priority)
+    looping: [
+        {
+            question: "Which tag outputs variable values and processes hash marks?",
+            options: ["<cfprint>", "<cfoutput>", "<cfecho>", "<cfdisplay>"],
+            correct: 1,
+            explanation: "<cfoutput> processes # symbols and outputs dynamic content."
+        },
+        {
+            question: "How do you loop through a query using cfoutput?",
+            options: ["<cfoutput loop=\"query\">", "<cfoutput query=\"queryName\">", "<cfoutput from=\"query\">", "<cfoutput data=\"queryName\">"],
+            correct: 1,
+            explanation: "The query attribute tells cfoutput to iterate over each row of the query."
+        },
+        {
+            question: "What attribute groups cfoutput results?",
+            options: ["groupBy", "group", "orderBy", "groupField"],
+            correct: 1,
+            explanation: "The group attribute groups output by a column value (query must be ordered by that column)."
+        },
+        {
+            question: "How do you loop from 1 to 10 using cfloop?",
+            options: ["<cfloop from=\"1\" to=\"10\">", "<cfloop from=\"1\" to=\"10\" index=\"i\">", "<cfloop start=\"1\" end=\"10\">", "<cfloop range=\"1,10\">"],
+            correct: 1,
+            explanation: "cfloop with from, to, and index attributes creates an index loop."
+        },
+        {
+            question: "What attribute controls the loop increment in cfloop?",
+            options: ["increment", "step", "by", "inc"],
+            correct: 1,
+            explanation: "The step attribute specifies the increment value (default is 1)."
+        },
+        {
+            question: "How do you loop backwards from 10 to 1?",
+            options: ["<cfloop from=\"10\" to=\"1\" index=\"i\">", "<cfloop from=\"10\" to=\"1\" step=\"-1\" index=\"i\">", "<cfloop reverse from=\"1\" to=\"10\">", "Cannot loop backwards"],
+            correct: 1,
+            explanation: "Use step=\"-1\" with from greater than to for a descending loop."
+        },
+        {
+            question: "How do you loop over a list with cfloop?",
+            options: ["<cfloop list=\"#myList#\">", "<cfloop list=\"#myList#\" index=\"item\">", "<cfloop array=\"#myList#\">", "<cfloop items=\"#myList#\">"],
+            correct: 1,
+            explanation: "The list attribute with index variable iterates over each list element."
+        },
+        {
+            question: "What attribute specifies a custom list delimiter in cfloop?",
+            options: ["separator", "delimiter", "delim", "delimiters"],
+            correct: 3,
+            explanation: "The delimiters attribute specifies the character(s) that separate list elements."
+        },
+        {
+            question: "How do you loop over an array with cfloop?",
+            options: ["<cfloop array=\"#myArray#\" index=\"item\">", "<cfloop array=\"#myArray#\" item=\"item\">", "<cfloop list=\"#myArray#\">", "Both A and B"],
+            correct: 0,
+            explanation: "Use array attribute with index to iterate over array elements."
+        },
+        {
+            question: "How do you loop over a structure with cfloop?",
+            options: ["<cfloop struct=\"#myStruct#\" index=\"key\">", "<cfloop collection=\"#myStruct#\" item=\"key\">", "<cfloop object=\"#myStruct#\" key=\"key\">", "<cfloop hash=\"#myStruct#\">"],
+            correct: 1,
+            explanation: "The collection attribute with item iterates over structure keys."
+        },
+        {
+            question: "In a collection loop, how do you access both key and value?",
+            options: ["item gives key, collection[item] gives value", "Use key and value attributes", "Not possible in one loop", "Use item.key and item.value"],
+            correct: 0,
+            explanation: "item contains the key; use structName[item] to get the corresponding value."
+        },
+        {
+            question: "How do you create a while loop with cfloop?",
+            options: ["<cfloop while=\"condition\">", "<cfloop condition=\"expression\">", "<cfloop test=\"condition\">", "<cfwhile condition=\"\">"],
+            correct: 1,
+            explanation: "The condition attribute creates a while-style loop that runs while true."
+        },
+        {
+            question: "What is the CFScript syntax for a for loop?",
+            options: ["for i = 1 to 10", "for (i = 1; i <= 10; i++)", "for (i in 1..10)", "loop (i from 1 to 10)"],
+            correct: 1,
+            explanation: "CFScript uses C-style for loops: for (init; condition; increment) { }"
+        },
+        {
+            question: "What is the CFScript syntax for a foreach/for-in loop?",
+            options: ["foreach (item in array)", "for (item in collection)", "for item in collection", "loop item in collection"],
+            correct: 1,
+            explanation: "for (item in collection) iterates over arrays, structs, or queries."
+        },
+        {
+            question: "How do you loop over a query in CFScript?",
+            options: ["for (row in query)", "for (i = 1; i <= query.recordCount; i++)", "cfloop(query=q)", "Both A and B"],
+            correct: 3,
+            explanation: "Both for-in syntax and index-based looping work for queries in CFScript."
+        },
+        {
+            question: "What tag skips to the next iteration of a loop?",
+            options: ["<cfskip>", "<cfnext>", "<cfcontinue>", "<cfpass>"],
+            correct: 2,
+            explanation: "<cfcontinue> skips the rest of the current iteration and continues with the next."
+        },
+        {
+            question: "What tag exits a loop completely?",
+            options: ["<cfexit>", "<cfstop>", "<cfbreak>", "<cfend>"],
+            correct: 2,
+            explanation: "<cfbreak> immediately exits the current loop entirely."
+        },
+        {
+            question: "What is the CFScript keyword to skip to the next loop iteration?",
+            options: ["next", "skip", "continue", "pass"],
+            correct: 2,
+            explanation: "The 'continue' statement skips to the next iteration in CFScript."
+        },
+        {
+            question: "What is the CFScript keyword to exit a loop?",
+            options: ["exit", "stop", "break", "end"],
+            correct: 2,
+            explanation: "The 'break' statement exits the loop in CFScript."
+        },
+        {
+            question: "How can you iterate with both index and value?",
+            options: ["arrayEach(arr, function(value, index){})", "for (i=1; i<=arrayLen(arr); i++) with arr[i]", "for (index, value in array)", "Both A and B"],
+            correct: 3,
+            explanation: "Use an index-based loop or arrayEach() with a callback that receives value and index."
+        },
+        {
+            question: "What function iterates an array with a callback?",
+            options: ["arrayLoop()", "arrayEach()", "arrayIterate()", "arrayForEach()"],
+            correct: 1,
+            explanation: "arrayEach(array, callback) calls the callback function for each element."
+        },
+        {
+            question: "What function iterates a structure with a callback?",
+            options: ["structLoop()", "structEach()", "structIterate()", "structForEach()"],
+            correct: 1,
+            explanation: "structEach(struct, callback) calls the callback for each key-value pair."
+        },
+        {
+            question: "What parameters does the arrayEach callback receive?",
+            options: ["(value)", "(value, index)", "(value, index, array)", "All are valid signatures"],
+            correct: 3,
+            explanation: "The callback can accept (value), (value, index), or (value, index, array)."
+        },
+        {
+            question: "What parameters does the structEach callback receive?",
+            options: ["(key)", "(key, value)", "(key, value, struct)", "All are valid signatures"],
+            correct: 3,
+            explanation: "The callback can accept (key), (key, value), or (key, value, struct)."
+        },
+        {
+            question: "What is the difference between each() and map()?",
+            options: ["No difference", "each() iterates, map() transforms and returns new collection", "map() iterates, each() transforms", "each() is faster"],
+            correct: 1,
+            explanation: "each() is for side effects (no return); map() creates a new transformed collection."
+        }
+    ],
+
+    // CATEGORY 6: Branching - cfif, cfswitch (Medium-High Priority)
+    branching: [
+        {
+            question: "What is the correct syntax for a cfif statement?",
+            options: ["<cfif test=\"condition\">", "<cfif expr=\"condition\">", "<cfif condition>", "<cfif cond=\"condition\">"],
+            correct: 2,
+            explanation: "<cfif> evaluates the expression directly without an attribute name."
+        },
+        {
+            question: "Which tag provides an else-if condition?",
+            options: ["<cfelse if>", "<cfelseif>", "<cfelsif>", "<cfelif>"],
+            correct: 1,
+            explanation: "<cfelseif> provides additional conditions in an if-else chain."
+        },
+        {
+            question: "Which tag provides the default case in a cfif block?",
+            options: ["<cfdefault>", "<cfotherwise>", "<cfelse>", "<cfalternate>"],
+            correct: 2,
+            explanation: "<cfelse> handles all cases not matched by cfif or cfelseif."
+        },
+        {
+            question: "What operator performs case-insensitive string equality?",
+            options: ["==", "=", "eq", "equals"],
+            correct: 2,
+            explanation: "The 'eq' operator compares strings case-insensitively."
+        },
+        {
+            question: "How do you perform case-sensitive string equality?",
+            options: ["compare(a, b) EQ 0", "a == b", "a EQ b", "compareNoCase(a, b) EQ 0"],
+            correct: 0,
+            explanation: "compare(a, b) returns 0 when strings are equal with case sensitivity."
+        },
+        {
+            question: "Which operators check for not-equal?",
+            options: ["neq", "!=", "<>", "All of the above"],
+            correct: 3,
+            explanation: "ColdFusion accepts neq, !=, and <> for not-equal comparisons."
+        },
+        {
+            question: "What operator performs logical AND?",
+            options: ["and", "&&", "&", "Both A and B"],
+            correct: 3,
+            explanation: "Both 'and' and '&&' perform logical AND in ColdFusion."
+        },
+        {
+            question: "What operator performs logical OR?",
+            options: ["or", "||", "|", "Both A and B"],
+            correct: 3,
+            explanation: "Both 'or' and '||' perform logical OR in ColdFusion."
+        },
+        {
+            question: "How do you negate a boolean expression?",
+            options: ["not expression", "!expression", "~expression", "Both A and B"],
+            correct: 3,
+            explanation: "Both 'not' and '!' can negate boolean values in ColdFusion."
+        },
+        {
+            question: "What operator checks if a value is less than or equal?",
+            options: ["<=", "lte", "le", "All of the above"],
+            correct: 3,
+            explanation: "ColdFusion accepts <=, lte, and le for less-than-or-equal comparisons."
+        },
+        {
+            question: "What operator checks if a value is greater than?",
+            options: [">", "gt", "greater", "Both A and B"],
+            correct: 3,
+            explanation: "Both '>' and 'gt' check if the left value is greater than the right."
+        },
+        {
+            question: "What does the CONTAINS operator do?",
+            options: ["Checks array membership", "Checks if string contains substring", "Checks struct key", "Checks list membership"],
+            correct: 1,
+            explanation: "CONTAINS checks if the left string contains the right string as a substring."
+        },
+        {
+            question: "What does the does not contain operator do?",
+            options: ["Opposite of CONTAINS", "Checks NOT NULL", "Checks empty string", "Invalid operator"],
+            correct: 0,
+            explanation: "does not contain returns true if the string doesn't contain the substring."
+        },
+        {
+            question: "What is the cfswitch tag used for?",
+            options: ["Toggle variables", "Multiple condition branching on a single expression", "Switch datasources", "Change scopes"],
+            correct: 1,
+            explanation: "cfswitch evaluates an expression and matches against multiple cfcase values."
+        },
+        {
+            question: "What tag defines a case in cfswitch?",
+            options: ["<cfwhen>", "<cfcase>", "<cfmatch>", "<cfoption>"],
+            correct: 1,
+            explanation: "<cfcase> defines a specific value or values to match."
+        },
+        {
+            question: "What attribute specifies the cfcase value(s)?",
+            options: ["match", "value", "test", "equals"],
+            correct: 1,
+            explanation: "The value attribute specifies what to match against the switch expression."
+        },
+        {
+            question: "Can cfcase match multiple values?",
+            options: ["No, only one", "Yes, comma-delimited in value attribute", "Yes, using cfcase OR", "Yes, using multiple cfcase tags"],
+            correct: 1,
+            explanation: "cfcase value can contain comma-delimited values: value=\"a,b,c\""
+        },
+        {
+            question: "What tag handles unmatched cases in cfswitch?",
+            options: ["<cfelse>", "<cfdefault>", "<cfdefaultcase>", "<cfother>"],
+            correct: 2,
+            explanation: "<cfdefaultcase> executes when no cfcase matches the expression."
+        },
+        {
+            question: "What is the CFScript syntax for switch statement?",
+            options: ["switch expression { }", "switch (expression) { }", "select (expression) { }", "match (expression) { }"],
+            correct: 1,
+            explanation: "CFScript uses: switch (expression) { case value: ... break; default: ... }"
+        },
+        {
+            question: "Do CFScript case statements fall through like Java/C?",
+            options: ["Yes, always", "No, never", "Yes, unless you use break", "Depends on settings"],
+            correct: 2,
+            explanation: "Like Java, CFScript cases fall through unless you include break statements."
+        },
+        {
+            question: "What is the ternary operator syntax in CFScript?",
+            options: ["if condition then value1 else value2", "condition ? value1 : value2", "condition | value1 | value2", "select(condition, value1, value2)"],
+            correct: 1,
+            explanation: "CFScript supports standard ternary: condition ? trueValue : falseValue"
+        },
+        {
+            question: "What function provides conditional logic similar to ternary?",
+            options: ["choose()", "iif()", "decode()", "nvl()"],
+            correct: 1,
+            explanation: "iif(condition, trueExpr, falseExpr) - but uses string expressions, so it's deprecated. Use ternary."
+        },
+        {
+            question: "Why is iif() considered problematic?",
+            options: ["Performance", "It evaluates both branches as strings", "Deprecated in 2023", "Security issues"],
+            correct: 1,
+            explanation: "iif() evaluates both branches and they must be quoted expressions. Use ternary operator instead."
+        },
+        {
+            question: "What does the XOR operator do?",
+            options: ["Exclusive OR - true if exactly one operand is true", "Extended OR", "XML OR", "Invalid operator"],
+            correct: 0,
+            explanation: "XOR returns true if exactly one of the operands is true, not both."
+        },
+        {
+            question: "What does the EQV operator do?",
+            options: ["Checks equivalence", "Logical equivalence - true if both are same", "Equivalent type check", "Invalid operator"],
+            correct: 1,
+            explanation: "EQV returns true if both operands have the same boolean value."
+        }
+    ],
+
+    // CATEGORY 7: Code Reuse - cfinclude, cfmodule, custom tags (Medium-High Priority)
+    codeReuse: [
+        {
+            question: "Which tag includes another CFML file at runtime?",
+            options: ["<cfimport>", "<cfinclude>", "<cfrequire>", "<cfinsert>"],
+            correct: 1,
+            explanation: "<cfinclude> inserts the contents of another CFML file into the current page."
+        },
+        {
+            question: "What attribute specifies the file to include?",
+            options: ["file", "template", "src", "path"],
+            correct: 1,
+            explanation: "The template attribute specifies the path to the file to include."
+        },
+        {
+            question: "Can cfinclude use relative paths?",
+            options: ["No, absolute only", "Yes, relative to current template", "Yes, relative to web root only", "Depends on settings"],
+            correct: 1,
+            explanation: "cfinclude can use paths relative to the current template's location."
+        },
+        {
+            question: "What happens to variables in an included file?",
+            options: ["They're isolated", "They share the calling page's variables scope", "They go to request scope", "They're session-scoped"],
+            correct: 1,
+            explanation: "Included files share the variables scope with the calling page."
+        },
+        {
+            question: "Where can custom tags be stored?",
+            options: ["Same directory as calling page", "CustomTags folder configured in admin", "Both A and B", "Only in CFIDE"],
+            correct: 2,
+            explanation: "Custom tags can be in the calling page's directory or registered CustomTags folders."
+        },
+        {
+            question: "How do you call a custom tag named mytag.cfm?",
+            options: ["<mytag>", "<cf_mytag>", "<cfcustom name=\"mytag\">", "<cfcall mytag>"],
+            correct: 1,
+            explanation: "Custom tags use cf_ prefix: <cf_tagname> for tagname.cfm"
+        },
+        {
+            question: "What tag provides more control over custom tag invocation?",
+            options: ["<cfcall>", "<cfmodule>", "<cfinvoke>", "<cfexecute>"],
+            correct: 1,
+            explanation: "<cfmodule> allows specifying exact path or registered name for custom tags."
+        },
+        {
+            question: "Which cfmodule attribute specifies the tag by file path?",
+            options: ["name", "template", "path", "file"],
+            correct: 1,
+            explanation: "The template attribute specifies the full path to the custom tag file."
+        },
+        {
+            question: "Which cfmodule attribute specifies the tag by registered name?",
+            options: ["tag", "template", "name", "registered"],
+            correct: 2,
+            explanation: "The name attribute references a registered custom tag name."
+        },
+        {
+            question: "What scope contains attributes passed to a custom tag?",
+            options: ["arguments", "this", "attributes", "params"],
+            correct: 2,
+            explanation: "The attributes scope holds all attributes passed to the custom tag."
+        },
+        {
+            question: "What scope lets a custom tag access the calling page's variables?",
+            options: ["parent", "caller", "invoker", "page"],
+            correct: 1,
+            explanation: "The caller scope provides access to the calling template's variables scope."
+        },
+        {
+            question: "How does a custom tag return data to the calling page?",
+            options: ["return statement", "Set caller scope variables", "output attribute", "result struct"],
+            correct: 1,
+            explanation: "Custom tags write to caller.variableName to return data to the calling page."
+        },
+        {
+            question: "What indicates if a custom tag has a closing tag?",
+            options: ["attributes.hasBody", "thisTag.hasEndTag", "thistag.hasBody", "caller.hasEndTag"],
+            correct: 1,
+            explanation: "thisTag.hasEndTag is true if the tag was called with a closing tag."
+        },
+        {
+            question: "What is thisTag.executionMode?",
+            options: ["Debug vs release mode", "'start' or 'end' indicating tag phase", "Performance mode", "Strict mode flag"],
+            correct: 1,
+            explanation: "executionMode is 'start' during opening tag processing, 'end' during closing tag."
+        },
+        {
+            question: "How do you access content between custom tag's start and end tags?",
+            options: ["thisTag.body", "thisTag.generatedContent", "attributes.content", "caller.content"],
+            correct: 1,
+            explanation: "thisTag.generatedContent contains output generated between the start and end tags."
+        },
+        {
+            question: "What tag imports a custom tag library with a prefix?",
+            options: ["<cflibrary>", "<cfimport>", "<cftaglib>", "<cfuse>"],
+            correct: 1,
+            explanation: "<cfimport> imports custom tags with a specified prefix for namespacing."
+        },
+        {
+            question: "What attribute specifies the prefix for imported tags?",
+            options: ["name", "prefix", "alias", "namespace"],
+            correct: 1,
+            explanation: "The prefix attribute defines the namespace for imported tags."
+        },
+        {
+            question: "What does the taglib attribute in cfimport specify?",
+            options: ["Tag library name", "Directory containing custom tags", "JAR file", "XML configuration"],
+            correct: 1,
+            explanation: "taglib specifies the directory path where the custom tag files are located."
+        },
+        {
+            question: "After <cfimport prefix=\"ui\" taglib=\"/tags/ui\">, how do you call button.cfm?",
+            options: ["<ui:button>", "<cf_ui_button>", "<ui.button>", "<button prefix=\"ui\">"],
+            correct: 0,
+            explanation: "Imported tags use prefix:tagname syntax: <ui:button>"
+        },
+        {
+            question: "How do you pass multiple attributes to cfmodule as a struct?",
+            options: ["attributes=\"#struct#\"", "attributeCollection=\"#struct#\"", "params=\"#struct#\"", "structAttributes=\"#struct#\""],
+            correct: 1,
+            explanation: "attributeCollection passes a structure's keys as individual attributes."
+        },
+        {
+            question: "What does <cfexit> do in a custom tag?",
+            options: ["Exits the entire request", "Exits the custom tag", "Can do either depending on method attribute", "Throws an error"],
+            correct: 2,
+            explanation: "cfexit with method=\"exitTag\" exits the tag; method=\"exitTemplate\" exits the calling page."
+        },
+        {
+            question: "What cfexit method exits only the current custom tag?",
+            options: ["exitTag", "exitTemplate", "tag", "return"],
+            correct: 0,
+            explanation: "method=\"exitTag\" exits only the custom tag, returning to the calling template."
+        },
+        {
+            question: "What cfexit method prevents the end tag from executing?",
+            options: ["exitTag", "exitTemplate", "loop", "noEnd"],
+            correct: 0,
+            explanation: "method=\"exitTag\" from the start section skips the end section processing."
+        },
+        {
+            question: "What does method=\"loop\" do in cfexit?",
+            options: ["Creates a loop", "Reprocesses the tag body", "Loops back to start", "Invalid method"],
+            correct: 1,
+            explanation: "method=\"loop\" re-executes the tag body (for tags that process body content multiple times)."
+        },
+        {
+            question: "When sandbox security allows it, can cfinclude include files from parent directories?",
+            options: ["No, security prevents it", "Yes, using ../", "Only with admin permission", "Depends on sandbox settings"],
+            correct: 1,
+            explanation: "When sandboxing allows it, relative paths with ../ can include files from parent directories."
+        }
+    ],
+
+    // CATEGORY 8: Caching (Medium Priority)
+    caching: [
+        {
+            question: "Which cfquery attribute enables result caching?",
+            options: ["cache=\"true\"", "cachedwithin", "cached", "cacheTimeout"],
+            correct: 1,
+            explanation: "cachedwithin specifies the duration to cache query results."
+        },
+        {
+            question: "What is the value type for cachedwithin?",
+            options: ["Number of seconds", "Number of minutes", "A timespan from createTimespan()", "A date object"],
+            correct: 2,
+            explanation: "cachedwithin uses createTimespan(days, hours, minutes, seconds) to specify duration."
+        },
+        {
+            question: "How do you cache a query for 1 hour?",
+            options: ["cachedwithin=\"60\"", "cachedwithin=\"#createTimespan(0,1,0,0)#\"", "cachedwithin=\"1 hour\"", "cached=\"3600\""],
+            correct: 1,
+            explanation: "createTimespan(0,1,0,0) = 0 days, 1 hour, 0 minutes, 0 seconds."
+        },
+        {
+            question: "What happens when you execute a cached query with different parameters?",
+            options: ["Returns cached result", "Creates separate cached version", "Cache is ignored", "Error is thrown"],
+            correct: 1,
+            explanation: "Different parameter values create separate cache entries - each unique query is cached independently."
+        },
+        {
+            question: "Where is template caching configured?",
+            options: ["Application.cfc", "ColdFusion Administrator", "cfcache tag", "Both A and B"],
+            correct: 1,
+            explanation: "Template caching settings are in CF Administrator under Server Settings > Caching."
+        },
+        {
+            question: "What does the 'Trusted Cache' setting do?",
+            options: ["Encrypts cache", "Prevents template recompilation", "Validates cache integrity", "Enables secure caching"],
+            correct: 1,
+            explanation: "Trusted Cache prevents CF from checking if templates changed - improves performance in production."
+        },
+        {
+            question: "What tag caches page output?",
+            options: ["<cfoutputcache>", "<cfcache>", "<cfpagecache>", "<cftemplatecache>"],
+            correct: 1,
+            explanation: "<cfcache> caches page content for improved performance."
+        },
+        {
+            question: "What cfcache action flushes cached content?",
+            options: ["flush", "clear", "reset", "purge"],
+            correct: 0,
+            explanation: "action=\"flush\" clears the cache for the current template or specified criteria."
+        },
+        {
+            question: "What function stores data in the object cache?",
+            options: ["cache()", "cachePut()", "cacheStore()", "putCache()"],
+            correct: 1,
+            explanation: "cachePut(id, value, timespan, idleTimeout) stores objects in CF's cache."
+        },
+        {
+            question: "What function retrieves data from the object cache?",
+            options: ["cache()", "cacheGet()", "cacheRetrieve()", "getCache()"],
+            correct: 1,
+            explanation: "cacheGet(id) retrieves a cached object by its identifier."
+        },
+        {
+            question: "What function checks if an item exists in the cache?",
+            options: ["cacheContains()", "cacheIdExists()", "cacheHas()", "cacheCheck()"],
+            correct: 1,
+            explanation: "cacheIdExists(id) returns true if the cache contains the specified ID."
+        },
+        {
+            question: "What function removes an item from the object cache?",
+            options: ["cacheDelete()", "cacheRemove()", "cacheClear()", "cacheEvict()"],
+            correct: 1,
+            explanation: "cacheRemove(id) removes the specified item from the cache."
+        },
+        {
+            question: "What function clears all items from the object cache?",
+            options: ["cacheClear()", "cacheRemoveAll()", "cacheFlush()", "clearCache()"],
+            correct: 1,
+            explanation: "cacheRemoveAll() clears all cached objects, or filtered by pattern."
+        },
+        {
+            question: "What function returns metadata about cached items?",
+            options: ["cacheInfo()", "cacheGetMetadata()", "cacheStats()", "getCacheInfo()"],
+            correct: 1,
+            explanation: "cacheGetMetadata(id) returns metadata about a specific cached item."
+        },
+        {
+            question: "What function returns all cache IDs?",
+            options: ["cacheList()", "cacheGetAllIds()", "cacheIds()", "getAllCacheIds()"],
+            correct: 1,
+            explanation: "cacheGetAllIds() returns an array of all object IDs in the cache."
+        },
+        {
+            question: "Can you specify a custom cache region?",
+            options: ["No, only default cache", "Yes, using region parameter", "Yes, in CF Admin only", "Only in Enterprise edition"],
+            correct: 1,
+            explanation: "Cache functions accept a region parameter to use custom-defined cache regions."
+        },
+        {
+            question: "Where are cache regions configured?",
+            options: ["Application.cfc", "ColdFusion Administrator", "cacheRegionNew()", "Both A and B"],
+            correct: 3,
+            explanation: "Cache regions can be defined in CF Admin or via this.cache in Application.cfc."
+        },
+        {
+            question: "What cache provider is included with ColdFusion?",
+            options: ["Memcached", "Redis", "Ehcache", "Hazelcast"],
+            correct: 2,
+            explanation: "ColdFusion includes Ehcache as the default caching provider."
+        },
+        {
+            question: "What property in Application.cfc defines cache settings?",
+            options: ["this.caching", "this.cache", "this.cacheSettings", "this.objectCache"],
+            correct: 1,
+            explanation: "this.cache is a struct defining cache regions and their settings."
+        },
+        {
+            question: "What does clearing the template cache require in production?",
+            options: ["Nothing special", "Admin access or page reload", "Server restart", "Cache clear from admin or touching templates"],
+            correct: 3,
+            explanation: "With trusted cache on, clear from admin or 'touch' files to trigger recompilation."
+        },
+        {
+            question: "What is the 'Save Class Files' setting for?",
+            options: ["Saves Java classes to disk", "Persists compiled templates between restarts", "Saves cache to disk", "Exports components"],
+            correct: 1,
+            explanation: "Save Class Files persists compiled templates to disk, surviving server restarts."
+        },
+        {
+            question: "How do you force a query to bypass the cache?",
+            options: ["cache=\"false\"", "Don't use cachedwithin", "cachedwithin=\"#createTimespan(0,0,0,0)#\"", "Both B and C work"],
+            correct: 3,
+            explanation: "Omitting cachedwithin or using timespan of 0 forces a fresh query execution."
+        },
+        {
+            question: "What does 'Maximum number of cached queries' in CF Admin control?",
+            options: ["Total cached queries system-wide", "Per-datasource limit", "Per-application limit", "Per-template limit"],
+            correct: 0,
+            explanation: "This setting limits the total number of query results cached across the server."
+        }
+    ],
+
+    // CATEGORY 9: Data Types & NULL Handling (Medium Priority)
+    dataTypes: [
+        {
+            question: "What are ColdFusion's basic data types?",
+            options: ["String, Number, Boolean, Date", "String, Integer, Float, Boolean, Date", "String, Numeric, Boolean, Date/Time", "Text, Number, Bool, Timestamp"],
+            correct: 2,
+            explanation: "ColdFusion has String, Numeric, Boolean, and Date/Time as basic scalar types."
+        },
+        {
+            question: "How does ColdFusion handle typing?",
+            options: ["Strongly typed", "Loosely/dynamically typed", "Statically typed", "Type declarations required"],
+            correct: 1,
+            explanation: "ColdFusion is loosely typed - variables can hold any type and convert automatically."
+        },
+        {
+            question: "What function checks if a value is numeric?",
+            options: ["isNumber()", "isNumeric()", "isInteger()", "isDigit()"],
+            correct: 1,
+            explanation: "isNumeric(value) returns true if the value can be converted to a number."
+        },
+        {
+            question: "What function checks if a value is a valid date?",
+            options: ["isValidDate()", "isDate()", "isDateTime()", "isDateFormat()"],
+            correct: 1,
+            explanation: "isDate(value) returns true if the value can be converted to a date."
+        },
+        {
+            question: "What function checks if a value is boolean?",
+            options: ["isBool()", "isBoolean()", "isTrueFalse()", "isLogical()"],
+            correct: 1,
+            explanation: "isBoolean(value) returns true for boolean values (true/false/yes/no/1/0)."
+        },
+        {
+            question: "What values does ColdFusion consider 'true'?",
+            options: ["Only true", "true, yes, 1", "true, yes, 1, and non-zero numbers", "Any non-empty string"],
+            correct: 2,
+            explanation: "ColdFusion treats true, 'yes', 1, and any non-zero number as boolean true."
+        },
+        {
+            question: "What values does ColdFusion consider 'false'?",
+            options: ["Only false", "false, no, 0", "false, no, 0, empty string, null", "false and 0 only"],
+            correct: 1,
+            explanation: "ColdFusion treats false, 'no', and 0 as boolean false."
+        },
+        {
+            question: "What is NULL in ColdFusion 2018+?",
+            options: ["Not supported", "Represented as empty string", "A proper null type with isNull() check", "Undefined variable"],
+            correct: 2,
+            explanation: "Modern CF has proper null support - use null keyword and isNull() to check."
+        },
+        {
+            question: "How do you assign null to a variable in ColdFusion 2018+?",
+            options: ["var = ''", "var = null", "var = javacast('null', '')", "nullify(var)"],
+            correct: 1,
+            explanation: "You can directly assign null: myVar = null;"
+        },
+        {
+            question: "What function checks if a value is null?",
+            options: ["isUndefined()", "isNull()", "isEmpty()", "isNotDefined()"],
+            correct: 1,
+            explanation: "isNull(value) returns true if the value is null."
+        },
+        {
+            question: "What Application.cfc setting controls null handling behavior?",
+            options: ["this.nullSupport", "this.enableNullSupport", "this.handleNull", "this.nullHandling"],
+            correct: 0,
+            explanation: "this.nullSupport = true enables full null support vs legacy empty string behavior."
+        },
+        {
+            question: "With nullSupport=false, what happens to null values from databases?",
+            options: ["Error is thrown", "Converted to empty string", "Kept as null", "Converted to 0"],
+            correct: 1,
+            explanation: "Legacy behavior converts null to empty string for backward compatibility."
+        },
+        {
+            question: "What function converts a value to a specific Java type?",
+            options: ["cast()", "javacast()", "convert()", "asType()"],
+            correct: 1,
+            explanation: "javacast(type, value) converts values for Java interoperability."
+        },
+        {
+            question: "What does javacast('int', value) do?",
+            options: ["Validates as integer", "Converts to Java int type", "Rounds to integer", "Creates Integer object"],
+            correct: 1,
+            explanation: "javacast converts the value to a Java primitive int for Java method calls."
+        },
+        {
+            question: "What function converts a string to a number?",
+            options: ["toNumber()", "val()", "int()", "parseNumber()"],
+            correct: 1,
+            explanation: "val(string) converts a string to a number (returns 0 for non-numeric)."
+        },
+        {
+            question: "What does val('123abc') return?",
+            options: ["Error", "123", "0", "123abc"],
+            correct: 1,
+            explanation: "val() extracts the leading numeric portion, returning 123."
+        },
+        {
+            question: "What function converts a value to a string?",
+            options: ["str()", "toString()", "string()", "asString()"],
+            correct: 1,
+            explanation: "toString(value) converts any value to its string representation."
+        },
+        {
+            question: "What function checks if a variable is defined?",
+            options: ["exists()", "isDefined()", "isSet()", "hasValue()"],
+            correct: 1,
+            explanation: "isDefined('variableName') returns true if the variable exists (pass name as string!)."
+        },
+        {
+            question: "Why must isDefined() receive the variable name as a string?",
+            options: ["Performance reasons", "To avoid error if undefined", "Syntax requirement", "Security"],
+            correct: 1,
+            explanation: "Passing the name as string prevents error - evaluating undefined variable throws error."
+        },
+        {
+            question: "What function validates a value against a type?",
+            options: ["validate()", "isValid()", "checkType()", "typeCheck()"],
+            correct: 1,
+            explanation: "isValid(type, value) validates value against types like 'email', 'url', 'date', etc."
+        },
+        {
+            question: "What does isValid('email', value) check?",
+            options: ["If value contains @", "If value is valid email format", "If email server exists", "If mailbox exists"],
+            correct: 1,
+            explanation: "isValid('email', value) validates the format matches email pattern (doesn't verify server)."
+        },
+        {
+            question: "Which isValid() types are available?",
+            options: ["Only email and url", "email, url, date, numeric, integer", "Many types including regex, range, creditcard", "Custom types only"],
+            correct: 2,
+            explanation: "isValid supports many types: email, url, regex, range, creditcard, ssn, telephone, etc."
+        },
+        {
+            question: "How do you specify a custom regex pattern in isValid?",
+            options: ["isValid('pattern', value, regex)", "isValid('regex', value, pattern)", "isValid(regex, value)", "isValidRegex(value, pattern)"],
+            correct: 1,
+            explanation: "isValid('regex', value, pattern) validates value against the regex pattern."
+        },
+        {
+            question: "In CF2021+, what function returns the type of a variable?",
+            options: ["type()", "getType()", "typeof()", "getMetaData()"],
+            correct: 2,
+            explanation: "In CF2021+, typeof() returns the data type. Earlier versions use isArray(), isStruct(), etc."
+        },
+        {
+            question: "What does the elvis operator (?:) do in CF2021+?",
+            options: ["Ternary operation", "Null coalescing - returns right side if left is null", "Type checking", "Comparison"],
+            correct: 1,
+            explanation: "The elvis operator returns the left value if non-null, otherwise the right: value ?: default"
+        },
+        {
+            question: "What does the safe navigation operator (?.) do?",
+            options: ["Navigate arrays safely", "Returns null instead of error for null objects", "Safe string operations", "Secure URL navigation"],
+            correct: 1,
+            explanation: "object?.property returns null if object is null, instead of throwing an error."
+        }
+    ],
+
+    // CATEGORY 10: PDF Handling (Medium Priority)
+    pdf: [
+        {
+            question: "Which tag generates PDF documents from HTML content?",
+            options: ["<cfpdf>", "<cfdocument>", "<cfpdfgen>", "<cfcreatedocument>"],
+            correct: 1,
+            explanation: "<cfdocument> converts HTML/CFML content to PDF (or other formats)."
+        },
+        {
+            question: "What attribute specifies PDF as the output format for cfdocument?",
+            options: ["type=\"pdf\"", "format=\"pdf\"", "output=\"pdf\"", "render=\"pdf\""],
+            correct: 1,
+            explanation: "format=\"pdf\" specifies PDF output (also supports flashpaper)."
+        },
+        {
+            question: "How do you save a cfdocument PDF to a file?",
+            options: ["file=\"path\"", "filename=\"path\"", "saveto=\"path\"", "destination=\"path\""],
+            correct: 1,
+            explanation: "The filename attribute specifies where to save the generated PDF."
+        },
+        {
+            question: "What attribute controls the page size in cfdocument?",
+            options: ["size", "pagesize", "pageType", "papersize"],
+            correct: 2,
+            explanation: "pageType specifies paper size: 'letter', 'legal', 'A4', etc."
+        },
+        {
+            question: "What attribute controls page orientation?",
+            options: ["direction", "orientation", "layout", "rotate"],
+            correct: 1,
+            explanation: "orientation=\"portrait\" or \"landscape\" sets page orientation."
+        },
+        {
+            question: "How do you set PDF margins in cfdocument?",
+            options: ["margin=\"value\"", "marginTop, marginBottom, marginLeft, marginRight", "margins=\"top,right,bottom,left\"", "padding attributes"],
+            correct: 1,
+            explanation: "Use separate attributes: marginTop, marginBottom, marginLeft, marginRight (in inches)."
+        },
+        {
+            question: "Which tag manipulates existing PDF files?",
+            options: ["<cfdocument>", "<cfpdf>", "<cfpdfmodify>", "<cfpdftools>"],
+            correct: 1,
+            explanation: "<cfpdf> performs operations on existing PDF files."
+        },
+        {
+            question: "What cfpdf action merges multiple PDFs?",
+            options: ["combine", "merge", "join", "concatenate"],
+            correct: 1,
+            explanation: "action=\"merge\" combines multiple PDF files into one."
+        },
+        {
+            question: "What cfpdf action extracts pages from a PDF?",
+            options: ["extract", "getPages", "pages", "split"],
+            correct: 0,
+            explanation: "action=\"extracttext\" extracts text; action=\"deletePages\" with page numbers for extraction."
+        },
+        {
+            question: "How do you specify which pages to process in cfpdf?",
+            options: ["pageNumbers", "pages", "pageRange", "selectedPages"],
+            correct: 1,
+            explanation: "The pages attribute specifies which pages: '1-5', '1,3,5', 'odd', 'even', etc."
+        },
+        {
+            question: "What cfpdf action adds a watermark?",
+            options: ["watermark", "addWatermark", "overlay", "stamp"],
+            correct: 0,
+            explanation: "action=\"addWatermark\" adds a watermark image to PDF pages."
+        },
+        {
+            question: "What cfpdf action protects a PDF with a password?",
+            options: ["encrypt", "protect", "secure", "password"],
+            correct: 1,
+            explanation: "action=\"protect\" adds password protection and permissions."
+        },
+        {
+            question: "What attribute sets the PDF open password?",
+            options: ["password", "userPassword", "openPassword", "readPassword"],
+            correct: 1,
+            explanation: "userPassword sets the password needed to open/view the PDF."
+        },
+        {
+            question: "What attribute sets the PDF owner/permissions password?",
+            options: ["password", "ownerPassword", "adminPassword", "masterPassword"],
+            correct: 1,
+            explanation: "ownerPassword sets the password for modifying security settings."
+        },
+        {
+            question: "What cfpdf action reads PDF metadata?",
+            options: ["read", "getInfo", "info", "metadata"],
+            correct: 1,
+            explanation: "action=\"getInfo\" retrieves PDF properties and metadata."
+        },
+        {
+            question: "What cfpdf action sets PDF metadata?",
+            options: ["write", "setInfo", "update", "modify"],
+            correct: 1,
+            explanation: "action=\"setInfo\" sets PDF properties like author, title, keywords."
+        },
+        {
+            question: "What cfpdf action converts PDF to images?",
+            options: ["thumbnail", "toImage", "render", "export"],
+            correct: 0,
+            explanation: "action=\"thumbnail\" generates image thumbnails from PDF pages."
+        },
+        {
+            question: "How do you create PDF sections with different orientations?",
+            options: ["Multiple cfdocument tags", "<cfdocumentsection> with orientation", "<cfpdfpage>", "Not possible"],
+            correct: 1,
+            explanation: "<cfdocumentsection> allows different settings within one cfdocument."
+        },
+        {
+            question: "What tag defines page headers/footers in cfdocument?",
+            options: ["<cfheader>/<cffooter>", "<cfdocumentheader>/<cfdocumentfooter>", "<cfpdfheader>/<cfpdffooter>", "<cfdocumentitem type=\"header/footer\">"],
+            correct: 3,
+            explanation: "Use <cfdocumentitem type=\"header\"> or type=\"footer\" for headers/footers."
+        },
+        {
+            question: "What variable contains the current page number in headers/footers?",
+            options: ["#pageNumber#", "#currentPage#", "#cfdocument.currentpagenumber#", "#page#"],
+            correct: 2,
+            explanation: "#cfdocument.currentpagenumber# and #cfdocument.totalpagecount# are available."
+        },
+        {
+            question: "What cfpdf action removes pages from a PDF?",
+            options: ["remove", "delete", "deletePages", "removePages"],
+            correct: 2,
+            explanation: "action=\"deletePages\" removes specified pages from the PDF."
+        },
+        {
+            question: "What function creates a PDF from HTML string in CFScript?",
+            options: ["pdfNew()", "cfpdf()", "document()", "Multiple functions for different operations"],
+            correct: 3,
+            explanation: "Use cfdocument() for creation, various cfpdf*() functions for manipulation."
+        },
+        {
+            question: "What cfpdf action flattens form fields?",
+            options: ["flatten", "merge", "write", "processForm"],
+            correct: 2,
+            explanation: "action=\"write\" with flatten=\"yes\" flattens form fields into the document."
+        },
+        {
+            question: "What cfpdf action populates PDF form fields?",
+            options: ["populate", "write", "fill", "Both B and C"],
+            correct: 0,
+            explanation: "action=\"populate\" fills form fields using the provided data."
+        },
+        {
+            question: "What attribute makes the PDF open in browser vs download?",
+            options: ["inline", "display", "There's no attribute - controlled by HTTP headers", "stream"],
+            correct: 2,
+            explanation: "Use cfheader to set Content-Disposition header for inline display vs attachment."
+        }
+    ],
+
+    // CATEGORY 11: OOP & Components (High Priority)
+    oop: [
+        {
+            question: "What file extension is used for ColdFusion Components?",
+            options: [".cfm", ".cfc", ".cfcomp", ".component"],
+            correct: 1,
+            explanation: ".cfc files contain ColdFusion Components - the foundation of OOP in ColdFusion."
+        },
+        {
+            question: "How do you create an instance of a CFC using the new keyword?",
+            options: ["new componentName()", "new 'componentName'()", "createNew componentName()", "instance componentName()"],
+            correct: 0,
+            explanation: "The new keyword creates CFC instances: new componentName() or new path.to.componentName()"
+        },
+        {
+            question: "How do you create a CFC instance using createObject()?",
+            options: ["createObject('componentName')", "createObject('component', 'componentName')", "createObject('cfc', 'componentName')", "createObject(componentName)"],
+            correct: 1,
+            explanation: "createObject('component', 'path.to.component') creates a CFC instance."
+        },
+        {
+            question: "What is the difference between new keyword and createObject()?",
+            options: ["No difference", "new automatically calls init(), createObject does not", "createObject is faster", "new is deprecated"],
+            correct: 1,
+            explanation: "The new keyword automatically invokes the init() constructor; createObject() does not."
+        },
+        {
+            question: "What method serves as the constructor in a CFC?",
+            options: ["constructor()", "new()", "init()", "create()"],
+            correct: 2,
+            explanation: "The init() method is the conventional constructor, automatically called by the new keyword."
+        },
+        {
+            question: "What should the init() method return?",
+            options: ["Nothing", "true", "this", "The component name"],
+            correct: 2,
+            explanation: "init() should return 'this' to allow method chaining and proper instance reference."
+        },
+        {
+            question: "Which tag defines a component in CFML?",
+            options: ["<cfclass>", "<cfcomponent>", "<cfcfc>", "<cfobject>"],
+            correct: 1,
+            explanation: "<cfcomponent> defines a ColdFusion Component in tag-based syntax."
+        },
+        {
+            question: "How do you define a component in CFScript?",
+            options: ["class ComponentName {}", "component {}", "cfc ComponentName {}", "define component {}"],
+            correct: 1,
+            explanation: "In CFScript, use: component { } with optional attributes like component displayname='Name' { }"
+        },
+        {
+            question: "Which attribute makes a CFC extend another CFC?",
+            options: ["inherits", "extends", "parent", "super"],
+            correct: 1,
+            explanation: "The extends attribute specifies the parent component: component extends='ParentCFC' { }"
+        },
+        {
+            question: "How do you call a parent method from a child CFC?",
+            options: ["parent.method()", "super.method()", "base.method()", "extends.method()"],
+            correct: 1,
+            explanation: "Use super.methodName() to invoke the parent's implementation of a method."
+        },
+        {
+            question: "What access modifier makes a method callable only within the same CFC?",
+            options: ["protected", "private", "internal", "local"],
+            correct: 1,
+            explanation: "private methods can only be called from within the same component."
+        },
+        {
+            question: "What access modifier makes a method callable from the CFC and its children?",
+            options: ["protected", "private", "internal", "inherited"],
+            correct: 0,
+            explanation: "protected methods are accessible within the component and any components that extend it."
+        },
+        {
+            question: "What access modifier makes a method callable via URL/AJAX/web services?",
+            options: ["public", "remote", "external", "web"],
+            correct: 1,
+            explanation: "remote access allows methods to be invoked via HTTP, AJAX, or as web services."
+        },
+        {
+            question: "What is the default access modifier for CFC methods?",
+            options: ["private", "public", "package", "protected"],
+            correct: 1,
+            explanation: "Methods default to public access if no access modifier is specified."
+        },
+        {
+            question: "What does the 'package' access modifier do?",
+            options: ["Makes method available to all CFCs in same directory", "Creates a package", "Exports the method", "Same as public"],
+            correct: 0,
+            explanation: "package access restricts method calls to CFCs in the same directory/package."
+        },
+        {
+            question: "How do you define a property in a CFC?",
+            options: ["<cfset this.propName = value>", "<cfproperty name='propName'>", "var propName", "property propName;"],
+            correct: 1,
+            explanation: "<cfproperty> or 'property' in script defines component properties with optional attributes."
+        },
+        {
+            question: "What attribute generates automatic getters/setters for a property?",
+            options: ["accessors='true' on component", "auto='true' on property", "generate='true'", "methods='true'"],
+            correct: 0,
+            explanation: "Set accessors='true' on the component to auto-generate getPropertyName()/setPropertyName() methods."
+        },
+        {
+            question: "With accessors enabled, how do you get a property named 'firstName'?",
+            options: ["obj.firstName", "obj.getFirstName()", "obj.get('firstName')", "Both A and B"],
+            correct: 3,
+            explanation: "Both direct property access and generated getter methods work with accessors enabled."
+        },
+        {
+            question: "What tag invokes a method on a CFC?",
+            options: ["<cfexecute>", "<cfinvoke>", "<cfcall>", "<cfmethod>"],
+            correct: 1,
+            explanation: "<cfinvoke> calls a method on a CFC, optionally creating an instance if needed."
+        },
+        {
+            question: "What attribute of cfinvoke specifies the method to call?",
+            options: ["name", "function", "method", "action"],
+            correct: 2,
+            explanation: "The method attribute specifies which method to invoke on the component."
+        },
+        {
+            question: "How do you pass arguments to cfinvoke?",
+            options: ["<cfinvokeargument>", "argumentCollection attribute", "Inline attributes", "All of the above"],
+            correct: 3,
+            explanation: "Arguments can be passed via cfinvokeargument tags, argumentCollection, or inline attributes."
+        },
+        {
+            question: "What stores the return value from cfinvoke?",
+            options: ["result attribute", "returnvariable attribute", "output attribute", "return attribute"],
+            correct: 1,
+            explanation: "The returnvariable attribute specifies the variable to store the method's return value."
+        },
+        {
+            question: "What is the 'this' scope in a CFC?",
+            options: ["Private instance variables", "Public instance properties", "Static variables", "Method arguments"],
+            correct: 1,
+            explanation: "The 'this' scope contains public properties accessible from outside the CFC instance."
+        },
+        {
+            question: "What is the 'variables' scope in a CFC?",
+            options: ["Public properties", "Private instance variables", "Static variables", "Local method variables"],
+            correct: 1,
+            explanation: "The 'variables' scope holds private data accessible only within the CFC."
+        },
+        {
+            question: "How do you make a CFC implement an interface?",
+            options: ["extends='InterfaceName'", "implements='InterfaceName'", "interface='InterfaceName'", "uses='InterfaceName'"],
+            correct: 1,
+            explanation: "The implements attribute specifies interfaces the CFC must implement."
+        },
+        {
+            question: "How do you define an interface in ColdFusion?",
+            options: ["<cfinterface>", "<cfcomponent type='interface'>", "<cfcontract>", "<cfabstract>"],
+            correct: 0,
+            explanation: "<cfinterface> defines a contract that implementing CFCs must follow."
+        },
+        {
+            question: "What can an interface contain?",
+            options: ["Method signatures only", "Method signatures and properties", "Full method implementations", "Constants only"],
+            correct: 0,
+            explanation: "Interfaces define method signatures without implementations - CFCs must provide the implementations."
+        },
+        {
+            question: "How do you get metadata about a CFC?",
+            options: ["getComponentInfo()", "getMetadata()", "getComponentMetadata()", "cfcInfo()"],
+            correct: 1,
+            explanation: "getMetadata(cfc) returns a structure containing component metadata, properties, and methods."
+        },
+        {
+            question: "What function creates a CFC instance from a component path string?",
+            options: ["createObject('component', path)", "new (path)()", "Both work", "Neither works"],
+            correct: 0,
+            explanation: "createObject('component', 'path.to.cfc') works with string paths; new requires literal paths."
+        },
+        {
+            question: "How do you check if an object is an instance of a specific CFC?",
+            options: ["isInstanceOf(obj, 'CFCName')", "obj instanceof CFCName", "typeOf(obj) == 'CFCName'", "obj.getClass() == 'CFCName'"],
+            correct: 0,
+            explanation: "isInstanceOf(object, 'typename') checks if the object is an instance of the specified type."
+        },
+        {
+            question: "What does the 'output' attribute on cfcomponent control?",
+            options: ["Return value format", "Whether whitespace is suppressed", "Console output", "Debug output"],
+            correct: 1,
+            explanation: "output='false' suppresses whitespace output from the component, improving performance."
+        },
+        {
+            question: "What attribute provides a description of a CFC?",
+            options: ["description", "hint", "comment", "doc"],
+            correct: 1,
+            explanation: "The hint attribute provides documentation that appears in metadata and auto-generated docs."
+        },
+        {
+            question: "Can a CFC extend multiple components?",
+            options: ["Yes, comma-separated", "Yes, using multiple extends", "No, single inheritance only", "Yes, using mixins"],
+            correct: 2,
+            explanation: "ColdFusion uses single inheritance - a CFC can only extend one other CFC."
+        },
+        {
+            question: "How do you achieve multiple inheritance-like behavior?",
+            options: ["Multiple extends", "Implement multiple interfaces", "Use composition/includes", "Both B and C"],
+            correct: 3,
+            explanation: "Use interfaces for contracts and composition (including other CFCs) for code reuse."
+        },
+        {
+            question: "What is a singleton CFC pattern?",
+            options: ["CFC with one method", "CFC cached in application scope for single instance", "CFC that can't be extended", "CFC without init()"],
+            correct: 1,
+            explanation: "Singleton pattern stores one CFC instance in application scope, shared across requests."
+        },
+        {
+            question: "How do you create a singleton in ColdFusion?",
+            options: ["singleton='true' attribute", "Store instance in application scope", "<cfsingleton>", "extends='Singleton'"],
+            correct: 1,
+            explanation: "Store the instance in application scope: application.myService = new MyService()"
+        },
+        {
+            question: "What does the 'persistent' attribute on cfcomponent enable?",
+            options: ["Session storage", "ORM/Hibernate entity mapping", "Caching", "Database persistence"],
+            correct: 1,
+            explanation: "persistent='true' marks a CFC as an ORM entity mapped to a database table."
+        },
+        {
+            question: "In CF2021+, how do you call a static method without creating an instance?",
+            options: ["ComponentName.method()", "ComponentName::method()", "Use createObject then call method", "static methods don't exist in CF"],
+            correct: 1,
+            explanation: "Static methods use double-colon syntax: ComponentName::staticMethod()."
+        },
+        {
+            question: "In CF2021+, how do you define a static method?",
+            options: ["access='static'", "static function methodName()", "modifier='static'", "type='static'"],
+            correct: 1,
+            explanation: "CF2021+ supports static keyword: static function methodName() { }"
+        },
+        {
+            question: "In CF2021+, how do you call a static method?",
+            options: ["ComponentName.methodName()", "ComponentName::methodName()", "static.methodName()", "invoke('ComponentName', 'methodName')"],
+            correct: 1,
+            explanation: "Static methods use double-colon syntax: ComponentName::staticMethod()"
+        },
+        {
+            question: "What keyword allows a function to be called on a string directly (member function)?",
+            options: ["member", "No keyword needed - built into CF", "extension", "chainable"],
+            correct: 1,
+            explanation: "CF supports member functions natively: 'hello'.ucase() instead of ucase('hello')"
+        },
+        {
+            question: "What does method chaining allow?",
+            options: ["Calling methods in parallel", "Calling multiple methods in sequence on same object", "Linking CFCs together", "Creating method aliases"],
+            correct: 1,
+            explanation: "Method chaining: obj.method1().method2().method3() - each method returns 'this'."
+        },
+        {
+            question: "What is required for method chaining to work?",
+            options: ["Special attribute", "Methods must return 'this'", "Chain='true' on component", "Nothing special"],
+            correct: 1,
+            explanation: "Each method in the chain must return 'this' to allow the next method call."
+        },
+        {
+            question: "How do you inject dependencies into a CFC?",
+            options: ["Constructor injection (pass to init)", "Setter injection", "Property injection with DI framework", "All of the above"],
+            correct: 3,
+            explanation: "Dependencies can be injected via constructor, setters, or DI frameworks like WireBox/DI/1."
+        },
+        {
+            question: "What is the benefit of dependency injection?",
+            options: ["Faster execution", "Loose coupling and easier testing", "Automatic documentation", "Smaller file sizes"],
+            correct: 1,
+            explanation: "DI promotes loose coupling, making code more testable and maintainable."
+        }
+    ]
+};
+
+// Category weights and names
+const categoryWeights = {
+    applicationCfc: 6,
+    scopes: 6,
+    database: 6,
+    oop: 6,
+    dataStructures: 5,
+    looping: 5,
+    branching: 4,
+    codeReuse: 4,
+    caching: 3,
+    dataTypes: 3,
+    pdf: 2
+};
+
+const categoryNames = {
+    applicationCfc: "Application.cfc & Lifecycle",
+    scopes: "Variable Scopes",
+    database: "Database Operations",
+    oop: "OOP & Components",
+    dataStructures: "Data Structures",
+    looping: "Looping Constructs",
+    branching: "Branching (cfif/cfswitch)",
+    codeReuse: "Code Reuse",
+    caching: "Caching",
+    dataTypes: "Data Types & NULL",
+    pdf: "PDF Handling"
+};
+
+let examQuestions = [];
+let currentQuestion = 0;
+let userAnswers = [];
+let flaggedQuestions = [];
+let timerInterval;
+let timeRemaining = 90 * 60;
+let examStartTime;
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+function selectExamQuestions() {
+    const selected = [];
+    for (const [category, count] of Object.entries(categoryWeights)) {
+        const categoryQuestions = questionPool[category];
+        if (!categoryQuestions) continue;
+        const shuffled = shuffleArray(categoryQuestions);
+        const selectedFromCategory = shuffled.slice(0, Math.min(count, shuffled.length));
+        selectedFromCategory.forEach(q => {
+            selected.push({
+                ...q,
+                category: category,
+                categoryName: categoryNames[category]
+            });
+        });
+    }
+    // Fill to 50 if needed
+    let total = selected.length;
+    if (total < 50) {
+        const allQuestions = [];
+        for (const [category, questions] of Object.entries(questionPool)) {
+            questions.forEach(q => {
+                if (!selected.find(s => s.question === q.question)) {
+                    allQuestions.push({ ...q, category, categoryName: categoryNames[category] });
+                }
+            });
+        }
+        const additional = shuffleArray(allQuestions).slice(0, 50 - total);
+        selected.push(...additional);
+    }
+    return shuffleArray(selected).slice(0, 50);
+}
+
+function startExam() {
+    examQuestions = selectExamQuestions();
+    currentQuestion = 0;
+    userAnswers = new Array(50).fill(null);
+    flaggedQuestions = new Array(50).fill(false);
+    examStartTime = new Date();
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('questionScreen').classList.add('active');
+    document.getElementById('resultsScreen').classList.remove('active');
+    buildQuestionNav();
+    displayQuestion();
+    startTimer();
+}
+
+function startTimer() {
+    timeRemaining = 90 * 60;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            finishExam();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeRemaining / 60);
+    const seconds = timeRemaining % 60;
+    const timerEl = document.getElementById('timer');
+    timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    if (timeRemaining <= 300) {
+        timerEl.classList.add('warning');
+    } else {
+        timerEl.classList.remove('warning');
+    }
+}
+
+function buildQuestionNav() {
+    const nav = document.getElementById('questionNav');
+    nav.innerHTML = '';
+    for (let i = 0; i < 50; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'q-nav-btn';
+        btn.textContent = i + 1;
+        btn.onclick = () => goToQuestion(i);
+        nav.appendChild(btn);
+    }
+}
+
+function updateQuestionNav() {
+    const buttons = document.querySelectorAll('.q-nav-btn');
+    buttons.forEach((btn, i) => {
+        btn.className = 'q-nav-btn';
+        if (i === currentQuestion) btn.classList.add('current');
+        if (userAnswers[i] !== null) btn.classList.add('answered');
+        if (flaggedQuestions[i]) btn.classList.add('flagged');
+    });
+}
+
+function displayQuestion() {
+    const q = examQuestions[currentQuestion];
+    document.getElementById('currentQ').textContent = currentQuestion + 1;
+    document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of 50`;
+    document.getElementById('categoryTag').textContent = q.categoryName;
+    document.getElementById('progressBar').style.width = `${((currentQuestion + 1) / 50) * 100}%`;
+    document.getElementById('questionText').innerHTML = q.question;
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((option, i) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'option';
+        if (userAnswers[currentQuestion] === i) optionDiv.classList.add('selected');
+        optionDiv.onclick = () => selectOption(i);
+        optionDiv.innerHTML = `
+            <span class="option-letter">${letters[i]}</span>
+            <span class="option-text">${escapeHtml(option)}</span>
+        `;
+        optionsContainer.appendChild(optionDiv);
+    });
+    const flagBtn = document.getElementById('flagBtn');
+    flagBtn.classList.toggle('flagged', flaggedQuestions[currentQuestion]);
+    flagBtn.textContent = flaggedQuestions[currentQuestion] ? 'Flagged' : 'Flag for Review';
+    document.getElementById('prevBtn').disabled = currentQuestion === 0;
+    document.getElementById('nextBtn').textContent = currentQuestion === 49 ? 'Finish Exam' : 'Next';
+    document.getElementById('answeredCount').textContent = userAnswers.filter(a => a !== null).length;
+    updateQuestionNav();
+}
+
+function selectOption(index) {
+    userAnswers[currentQuestion] = index;
+    displayQuestion();
+}
+
+function toggleFlag() {
+    flaggedQuestions[currentQuestion] = !flaggedQuestions[currentQuestion];
+    displayQuestion();
+}
+
+function prevQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        displayQuestion();
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestion < 49) {
+        currentQuestion++;
+        displayQuestion();
+    } else {
+        finishExam();
+    }
+}
+
+function goToQuestion(index) {
+    currentQuestion = index;
+    displayQuestion();
+}
+
+function finishExam() {
+    clearInterval(timerInterval);
+    document.getElementById('questionScreen').classList.remove('active');
+    document.getElementById('resultsScreen').classList.add('active');
+    calculateResults();
+}
+
+function calculateResults() {
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+    const categoryStats = {};
+    for (const cat of Object.keys(categoryNames)) {
+        categoryStats[cat] = { correct: 0, total: 0 };
+    }
+    examQuestions.forEach((q, i) => {
+        categoryStats[q.category].total++;
+        if (userAnswers[i] === null) {
+            unanswered++;
+        } else if (userAnswers[i] === q.correct) {
+            correct++;
+            categoryStats[q.category].correct++;
+        } else {
+            incorrect++;
+        }
+    });
+    const score = Math.round((correct / 50) * 100);
+    const passed = score >= 70;
+    document.getElementById('scorePercent').textContent = score;
+    document.getElementById('scoreCircle').style.setProperty('--score-percent', `${score}%`);
+    const passStatus = document.getElementById('passStatus');
+    passStatus.textContent = passed ? 'PASSED' : 'FAILED';
+    passStatus.className = `pass-status ${passed ? 'passed' : 'failed'}`;
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('incorrectCount').textContent = incorrect;
+    document.getElementById('unansweredCount').textContent = unanswered;
+    const timeUsed = 90 * 60 - timeRemaining;
+    const minsUsed = Math.floor(timeUsed / 60);
+    const secsUsed = timeUsed % 60;
+    document.getElementById('timeUsed').textContent = `${minsUsed}:${secsUsed.toString().padStart(2, '0')}`;
+    const breakdownContainer = document.getElementById('categoryBreakdown');
+    breakdownContainer.innerHTML = '<h3>Performance by Category</h3>';
+    for (const [cat, stats] of Object.entries(categoryStats)) {
+        if (stats.total === 0) continue;
+        const percentage = Math.round((stats.correct / stats.total) * 100);
+        const color = percentage >= 70 ? '#00ff88' : percentage >= 50 ? '#ffd700' : '#ff6b6b';
+        const row = document.createElement('div');
+        row.className = 'category-row';
+        row.innerHTML = `
+            <span class="category-name">${categoryNames[cat]}</span>
+            <span class="category-score">${stats.correct}/${stats.total}</span>
+            <div class="category-bar">
+                <div class="category-bar-fill" style="width: ${percentage}%; background: ${color}"></div>
+            </div>
+        `;
+        breakdownContainer.appendChild(row);
+    }
+    buildReview('all');
+}
+
+function buildReview(filter) {
+    const container = document.getElementById('reviewContainer');
+    container.innerHTML = '';
+    examQuestions.forEach((q, i) => {
+        const isCorrect = userAnswers[i] === q.correct;
+        const isUnanswered = userAnswers[i] === null;
+        if (filter === 'correct' && !isCorrect) return;
+        if (filter === 'incorrect' && (isCorrect || isUnanswered)) return;
+        const letters = ['A', 'B', 'C', 'D'];
+        const reviewDiv = document.createElement('div');
+        reviewDiv.className = `review-question ${isCorrect ? 'correct' : 'incorrect'}`;
+        let userAnswerText = isUnanswered ? 'Not answered' : `${letters[userAnswers[i]]}. ${escapeHtml(q.options[userAnswers[i]])}`;
+        let correctAnswerText = `${letters[q.correct]}. ${escapeHtml(q.options[q.correct])}`;
+        reviewDiv.innerHTML = `
+            <div class="review-q-header">
+                <span><strong>Q${i + 1}</strong> - ${escapeHtml(q.categoryName)}</span>
+                <span class="review-status ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+            </div>
+            <p>${q.question}</p>
+            <div class="review-answers">
+                <p class="${isCorrect ? '' : 'your-answer'}"><strong>Your answer:</strong> ${userAnswerText}</p>
+                ${!isCorrect ? `<p class="correct-answer"><strong>Correct answer:</strong> ${correctAnswerText}</p>` : ''}
+            </div>
+            <div class="explanation"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</div>
+        `;
+        container.appendChild(reviewDiv);
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`.filter-btn[onclick="filterReview('${filter}')"]`).classList.add('active');
+}
+
+function filterReview(filter) {
+    buildReview(filter);
+}
+
+function restartExam() {
+    document.getElementById('resultsScreen').classList.remove('active');
+    document.getElementById('startScreen').style.display = 'block';
+}
+</script>
+</body>
+</html>
